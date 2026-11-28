@@ -11,6 +11,9 @@ import Registro from "./pages/Registro";
 import RecuperarPassword from "./pages/RecuperarPassword";
 import Perfil from "./pages/Perfil";
 import Animales from "./pages/Animales";
+import AnimalDetalle from "./pages/AnimalDetalle";
+import AnimalNuevo from "./pages/AnimalNuevo";
+import AnimalEditar from "./pages/AnimalEditar";
 
 function App() {
   return (
@@ -39,6 +42,9 @@ function App() {
             />
             <Route path="/perfil" element={<Perfil />} />
             <Route path="/animales" element={<Animales />} />
+            <Route path="/animales/nuevo" element={<AnimalNuevo />} />
+            <Route path="/animales/:id" element={<AnimalDetalle />} />
+            <Route path="/animales/:id/editar" element={<AnimalEditar />} />
           </Routes>
         </PageContainer>
 

@@ -1,4 +1,5 @@
 import type { AnimalCatalogo } from "../../types/Animal";
+import { Link } from "react-router-dom";
 
 interface AnimalCardProps {
     animal: AnimalCatalogo;
@@ -6,7 +7,7 @@ interface AnimalCardProps {
 
 const estados = {
     disponible: "Disponible",
-    en_proceso: "En proceso",
+    en_proceso: "Reservado",
     adoptado: "Adoptado"
 };
 
@@ -81,13 +82,12 @@ export default function AnimalCard({ animal }: AnimalCardProps) {
                     </span>
                 </div>
 
-                <button
-                    type="button"
+                <Link
+                    to={`/animales/${animal.id}`}
                     className="btn btn-primary animal-card-button"
-                    disabled
                 >
                     Conocer a {animal.nombre}
-                </button>
+                </Link>
             </div>
         </article>
     );
