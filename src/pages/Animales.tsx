@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import AnimalCard from "../components/animales/AnimalCard";
 import { obtenerAnimales } from "../services/animalesService";
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 import type {
     AnimalCatalogo,
@@ -23,6 +25,12 @@ const filtrosIniciales: FiltrosAnimales = {
 };
 
 export default function Animales() {
+    const { usuario } = useAuth();
+    const location = useLocation();
+    const mensaje = location.state?.mensaje as string | undefined;
+    const puedeRegistrar =
+        usuario?.rol === "administrador" ||
+        (usuario?.rol === "refugio" && Boolean(usuario.refugioId));
     const [animales, setAnimales] = useState<AnimalCatalogo[]>([]);
     const [filtros, setFiltros] = useState<FiltrosAnimales>(filtrosIniciales);
     const [total, setTotal] = useState(0);
@@ -111,6 +119,23 @@ export default function Animales() {
                     que están esperando una nueva oportunidad.
                 </p>
             </header>
+
+            {puedeRegistrar && (
+                <div className="animales-acciones">
+                    <Link
+                        to="/animales/nuevo"
+                        className="btn btn-primary"
+                    >
+                        + Registrar animal
+                    </Link>
+                </div>
+            )}
+
+            {mensaje && (
+                <p className="formulario-animal-exito" role="status">
+                    {mensaje}
+                </p>
+            )}
 
             <div className="animales-filtros">
                 <div className="animal-filtro">
@@ -201,7 +226,7 @@ export default function Animales() {
                     >
                         <option value="">Todos</option>
                         <option value="disponible">Disponible</option>
-                        <option value="en_proceso">En proceso</option>
+                        <option value="en_proceso">Reservado</option>
                         <option value="adoptado">Adoptado</option>
                     </select>
                 </div>

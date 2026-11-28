@@ -1,0 +1,188 @@
+.formulario-animal {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Encabezado de las páginas de alta y edición */
+
+.animal-formulario-pagina {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+.animal-formulario-pagina h1 {
+    color: #26382f;
+    font-size: 32px;
+    margin: 20px 0 8px;
+}
+
+.animal-formulario-subtitulo {
+    color: #68766d;
+    margin-bottom: 28px;
+}
+
+.formulario-animal-aclaracion {
+    color: #68766d;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Secciones del formulario */
+
+.formulario-animal fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #e1e7e1;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(38, 56, 47, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formulario-animal legend {
+    padding: 0 12px;
+    color: #416b54;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Distribución de los campos */
+
+.formulario-animal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.formulario-animal label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #26382f;
+}
+
+/* Inputs, selectores y áreas de texto */
+
+.formulario-animal input,
+.formulario-animal select,
+.formulario-animal textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d7dfd8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #26382f;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulario-animal input:focus,
+.formulario-animal select:focus,
+.formulario-animal textarea:focus {
+    outline: none;
+    border-color: #416b54;
+    box-shadow: 0 0 0 3px rgba(65, 107, 84, 0.12);
+}
+
+.formulario-animal textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+}
+
+.formulario-animal input::placeholder,
+.formulario-animal textarea::placeholder {
+    color: #8c978e;
+}
+
+.formulario-animal input:disabled,
+.formulario-animal select:disabled,
+.formulario-animal textarea:disabled {
+    background: #f6f3ec;
+    color: #68766d;
+    cursor: not-allowed;
+}
+
+/* Mensajes de error y éxito */
+
+.formulario-animal-error {
+    padding: 16px;
+    margin: 0;
+    border: 1px solid #efc7c7;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #a83232;
+    font-size: 14px;
+}
+
+.formulario-animal-exito {
+    padding: 16px;
+    border: 1px solid #c5ddca;
+    border-radius: 10px;
+    background: #e8f1e8;
+    color: #416b54;
+    font-size: 14px;
+}
+
+/* Botones */
+
+.formulario-animal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.formulario-animal-acciones .btn {
+    min-width: 140px;
+}
+
+.formulario-animal-acciones .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 650px) {
+    .animal-formulario-pagina {
+        padding: 24px 16px 32px;
+    }
+
+    .animal-formulario-pagina h1 {
+        font-size: 26px;
+    }
+
+    .formulario-animal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .formulario-animal fieldset {
+        padding: 18px;
+    }
+
+    .formulario-animal legend {
+        font-size: 17px;
+    }
+
+    .formulario-animal-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .formulario-animal-acciones .btn {
+        width: 100%;
+    }
+}

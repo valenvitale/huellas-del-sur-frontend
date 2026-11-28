@@ -20,7 +20,19 @@ export interface Animal {
     sexo: SexoAnimal;
     tamanio: TamanioAnimal;
     descripcion: string;
+    // Salud
+    vacunado?: boolean;
+    castrado?: boolean;
+    desparasitado?: boolean;
+    estadoSalud?: string;
+    // Comportamiento y compatibilidad
+    comportamiento?: string;
+    compatibleConNinos?: boolean;
+    compatibleConPerros?: boolean;
+    compatibleConGatos?: boolean;
+    // Imagen
     imagenUrl?: string;
+    // Estado y fechas
     estado: EstadoAnimal;
     fechaCreacion: string;
     fechaActualizacion: string;
@@ -35,6 +47,7 @@ export interface AnimalCatalogo extends Animal {
 }
 
 export interface FiltrosAnimales {
+    refugioId?: string;
     nombre?: string;
     especie?: string;
     tamanio?: TamanioAnimal;
@@ -56,4 +69,26 @@ export interface AnimalesResponse {
             totalPages: number;
         };
     };
+}
+
+// Datos necesarios para crear o editar un animal
+export type DatosAnimal = Omit<
+    Animal,
+    "id" | "fechaCreacion" | "fechaActualizacion"
+>;
+
+// Respuesta de detalle, creación y edición
+export interface AnimalResponse {
+    msg: string;
+    code: number;
+    data: {
+        animal: AnimalCatalogo;
+    };
+}
+
+// Respuesta de eliminación
+export interface EliminarAnimalResponse {
+    msg: string;
+    code: number;
+    data: null;
 }

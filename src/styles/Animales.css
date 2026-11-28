@@ -250,6 +250,12 @@
     margin-top: auto;
     border-radius: 10px;
     font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
 }
 
 /* Paginación */
@@ -323,5 +329,25 @@
 
     .animales-paginacion {
         gap: 12px;
+    }
+}
+
+.animales-acciones {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.animales-acciones .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .animales-acciones .btn {
+        width: 100%;
     }
 }
