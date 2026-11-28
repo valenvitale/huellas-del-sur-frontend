@@ -359,6 +359,10 @@
     filter: grayscale(65%);
 }
 
+.animales-page .animales-filtros {
+    background-color: #f2f4ef;
+}
+
 /* Tablet */
 
 @media (max-width: 900px) {
