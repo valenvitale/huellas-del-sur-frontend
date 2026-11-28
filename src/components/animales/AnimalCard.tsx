@@ -21,7 +21,11 @@ const imagenRespaldo = "/imagenes/animales/sin-imagen.svg";
 
 export default function AnimalCard({ animal }: AnimalCardProps) {
     return (
-        <article className="animal-card">
+        <article
+            className={`animal-card ${
+                animal.estado === "adoptado" ? "animal-card-adoptado" : ""
+            }`}
+        >
             <div className="animal-card-image-container">
                 <img
                     className="animal-card-image"

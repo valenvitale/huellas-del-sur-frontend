@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import AnimalCard from "../components/animales/AnimalCard";
 import { obtenerAnimales } from "../services/animalesService";
-import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
+import { Link, useLocation, useSearchParams } from "react-router-dom";import { useAuth } from "../hooks/useAuth";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import logoBlanco from "../assets/logo_blanco.png";
@@ -23,7 +22,7 @@ const filtrosIniciales: FiltrosAnimales = {
     nombre: "",
     especie: "",
     localidad: "",
-    estado: "disponible",
+    estado: undefined,
     page: 1,
     limit: LIMITE
 };
@@ -31,12 +30,17 @@ const filtrosIniciales: FiltrosAnimales = {
 export default function Animales() {
     const { usuario } = useAuth();
     const location = useLocation();
+    const [searchParams] = useSearchParams();
     const mensaje = location.state?.mensaje as string | undefined;
     const puedeRegistrar =
         usuario?.rol === "administrador" ||
         (usuario?.rol === "refugio" && Boolean(usuario.refugioId));
     const [animales, setAnimales] = useState<AnimalCatalogo[]>([]);
-    const [filtros, setFiltros] = useState<FiltrosAnimales>(filtrosIniciales);
+    const [filtros, setFiltros] = useState<FiltrosAnimales>(() => ({
+        ...filtrosIniciales,
+        nombre: searchParams.get("nombre") ?? "",
+        especie: searchParams.get("especie") ?? ""
+    }));
     const [total, setTotal] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
     const [cargando, setCargando] = useState(true);
