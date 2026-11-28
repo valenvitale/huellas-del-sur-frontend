@@ -130,6 +130,7 @@ export default function Perfil() {
                         </>
                     ) : (
                         <Button
+                            variant="secondary"
                             onClick={() => {
                                 setEditando(true);
                                 setMensaje("");
@@ -139,6 +140,26 @@ export default function Perfil() {
                         </Button>
                     )}
                 </form>
+
+                {usuario.rol === "refugio" && (
+                    <div className="perfil-gestion">
+                        <h2>Gestión del refugio</h2>
+
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate("/refugio/solicitudes")}
+                        >
+                            Gestionar solicitudes
+                        </Button>
+
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate("/refugio/encuestas")}
+                        >
+                            Gestionar encuestas
+                        </Button>
+                    </div>
+                )}
 
                 <div className="auth-bottom">
                     <Button
