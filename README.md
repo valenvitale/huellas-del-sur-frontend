@@ -353,9 +353,11 @@ Estas limitaciones serán abordadas progresivamente durante el desarrollo de la 
 
 ## Documentación complementaria
 
-- [Alcance del prototipo V1](docs/alcance-prototipo.md)
-
-La documentación sobre las decisiones de diseño, la reestructuración arquitectónica y el alcance de la versión final se incorporará durante el desarrollo del proyecto.
+| Documento | Descripción |
+| --- | --- |
+| [Alcance del prototipo](docs/alcance-prototipo.md) | Requerimientos de la primera entrega. |
+| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Arquitectura, reestructuración y ciberseguridad. |
+| [Alcance final](docs/alcance-final.md) | Funcionalidades previstas y lanzamiento público. |
 
 ## Estado del proyecto
 

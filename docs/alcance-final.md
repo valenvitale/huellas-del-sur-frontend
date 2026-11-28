@@ -233,7 +233,7 @@ de las donaciones destinadas directamente a los refugios.
 - Monitoreo y mantenimiento periódico.
 
 Las decisiones técnicas se desarrollan en el documento
-[Decisiones de diseño](decisiones-diseno.md).
+[Decisiones de diseño](decisiones-de-diseno.md).
 
 ## 10. Preparación para el lanzamiento público
 
