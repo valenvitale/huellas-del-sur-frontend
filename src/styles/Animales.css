@@ -54,9 +54,11 @@
 }
 
 .animal-filtro label {
-    color: #26382F;
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 16px;
     font-weight: 600;
+    color: #26382f;
+    margin-bottom: 8px;
 }
 
 .animal-filtro input,
@@ -294,6 +296,69 @@
     margin-top: 12px;
 }
 
+
+
+.animales-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.animales-acciones .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.animales-acciones .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.animales-acciones .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.animales-filtros .btn-secondary {
+    background: #ffffff;
+    color: #416b54;
+    border: 1px solid #416b54;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.animales-filtros .btn-secondary:hover {
+    background: #e8f1e8;
+    color: #416b54;
+}
+
+.animal-card-adoptado {
+    position: relative;
+    overflow: hidden;
+}
+
+.animal-card-adoptado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(128, 128, 128, 0.15);
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.animal-card-adoptado .animal-card-image {
+    filter: grayscale(65%);
+}
+
 /* Tablet */
 
 @media (max-width: 900px) {
@@ -330,36 +395,6 @@
     .animales-paginacion {
         gap: 12px;
     }
-}
-
-.animales-acciones {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.animales-acciones .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-}
-
-.animales-acciones .btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.animales-acciones .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    box-sizing: border-box;
 }
 
 @media (max-width: 600px) {
