@@ -3,6 +3,10 @@ import AnimalCard from "../components/animales/AnimalCard";
 import { obtenerAnimales } from "../services/animalesService";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
+import logoBlanco from "../assets/logo_blanco.png";
+import { Download, CirclePlus } from "lucide-react";
 
 import type {
     AnimalCatalogo,
@@ -37,6 +41,8 @@ export default function Animales() {
     const [totalPages, setTotalPages] = useState(0);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    const [exportando, setExportando] = useState(false);
+    const [errorExportacion, setErrorExportacion] = useState("");
 
     const pagina = filtros.page ?? 1;
 
@@ -105,6 +111,164 @@ export default function Animales() {
         setFiltros((anteriores) => ({ ...anteriores }));
     }
 
+    async function handleExportarPDF() {
+        setExportando(true);
+        setErrorExportacion("");
+
+        try {
+            const animalesExportar: AnimalCatalogo[] = [];
+            let paginaExportacion = 1;
+            let totalPaginasExportacion = 1;
+
+            do {
+                const respuesta = await obtenerAnimales({
+                    ...filtros,
+                    page: paginaExportacion,
+                    limit: 100
+                });
+
+                animalesExportar.push(...respuesta.data.animales);
+
+                totalPaginasExportacion =
+                    respuesta.data.pagination.totalPages;
+
+                paginaExportacion++;
+            } while (paginaExportacion <= totalPaginasExportacion);
+
+            if (animalesExportar.length === 0) {
+                throw new Error("No hay animales para exportar.");
+            }
+
+            const estados: Record<EstadoAnimal, string> = {
+                disponible: "Disponible",
+                en_proceso: "Reservado",
+                adoptado: "Adoptado"
+            };
+
+            const tamanios: Record<TamanioAnimal, string> = {
+                pequeno: "Pequeño",
+                mediano: "Mediano",
+                grande: "Grande"
+            };
+
+            const doc = new jsPDF({
+                orientation: "landscape",
+                unit: "mm",
+                format: "a4"
+            });
+
+            // Encabezado del reporte
+            doc.setFillColor("#416b54");
+            doc.rect(0, 0, 297, 35, "F");
+
+            doc.addImage(logoBlanco, "PNG", 5, 2, 45, 30);
+
+            doc.setTextColor("#ffffff");
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(20);
+            doc.text("Huellas del Sur - Reporte de animales", 45, 17);
+
+            const fecha = new Date().toLocaleDateString("es-AR");
+
+            doc.setFontSize(11);
+            doc.text(`Fecha de generación: ${fecha}`, 45, 27);
+
+            // Cantidad de animales exportados
+            doc.setTextColor("#26382f");
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+
+            doc.text(
+                `Total de animales: ${animalesExportar.length}`,
+                14,
+                43
+            );
+
+            // Tabla de animales
+            autoTable(doc, {
+                startY: 50,
+                margin: {
+                    bottom: 20
+                },
+                headStyles: {
+                    fillColor: "#416b54",
+                    textColor: "#ffffff",
+                    fontStyle: "bold"
+                },
+                alternateRowStyles: {
+                    fillColor: "#e8f1e8"
+                },
+                styles: {
+                    textColor: "#26382f",
+                    fontSize: 10,
+                    cellPadding: 3
+                },
+                head: [[
+                    "Nombre",
+                    "Especie",
+                    "Raza",
+                    "Edad",
+                    "Sexo",
+                    "Tamaño",
+                    "Estado",
+                    "Refugio",
+                    "Localidad"
+                ]],
+                body: animalesExportar.map((animal) => [
+                    animal.nombre,
+                    animal.especie.charAt(0).toUpperCase() +
+                        animal.especie.slice(1),
+                    animal.raza || "Sin especificar",
+                    `${animal.edad} ${animal.edad === 1 ? "año" : "años"}`,
+                    animal.sexo === "macho" ? "Macho" : "Hembra",
+                    tamanios[animal.tamanio],
+                    estados[animal.estado],
+                    animal.refugio?.nombre ?? "Sin refugio",
+                    animal.refugio?.localidad ?? "Sin localidad"
+                ])
+            });
+
+            // Pie de página
+            const totalPaginasPDF = doc.getNumberOfPages();
+
+            for (let i = 1; i <= totalPaginasPDF; i++) {
+                doc.setPage(i);
+
+                doc.setFillColor("#26382f");
+                doc.rect(0, 195, 297, 15, "F");
+
+                doc.setTextColor("#ffffff");
+                doc.setFontSize(10);
+                doc.setFont("helvetica", "normal");
+
+                doc.text(
+                    "Huellas del Sur - Adopción responsable",
+                    14,
+                    204
+                );
+
+                doc.text(
+                    `Página ${i} de ${totalPaginasPDF}`,
+                    283,
+                    204,
+                    { align: "right" }
+                );
+            }
+
+            // Descargar el archivo
+            doc.save("animales.pdf");
+
+        } catch (error) {
+            setErrorExportacion(
+                error instanceof Error
+                    ? error.message
+                    : "No se pudo generar el reporte PDF."
+            );
+        } finally {
+            setExportando(false);
+        }
+    }
+
     return (
         <section className="animales-page">
             <header className="animales-heading">
@@ -120,15 +284,42 @@ export default function Animales() {
                 </p>
             </header>
 
+            <div className="animales-acciones">
             {puedeRegistrar && (
-                <div className="animales-acciones">
-                    <Link
-                        to="/animales/nuevo"
-                        className="btn btn-primary"
-                    >
-                        + Registrar animal
-                    </Link>
-                </div>
+                    <>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={
+                                cargando ||
+                                Boolean(error) ||
+                                total === 0 ||
+                                exportando
+                            }
+                            onClick={handleExportarPDF}
+                        >
+                            <Download size={18} />
+
+                            {exportando
+                                ? "Generando PDF..."
+                                : "Exportar PDF"}
+                        </button>
+
+                        <Link
+                            to="/animales/nuevo"
+                            className="btn btn-primary"
+                        >
+                            <CirclePlus size={18} />
+                            Registrar animal
+                        </Link>
+                    </>
+                )}
+            </div>
+
+            {errorExportacion && (
+                <p className="formulario-animal-error" role="alert">
+                    {errorExportacion}
+                </p>
             )}
 
             {mensaje && (
