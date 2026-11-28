@@ -1,8 +1,50 @@
-# 🐾 Huellas del Sur
+<div align="center">
 
-**Conectamos huellas con hogares.**
+  <img src="./src/assets/logo.png" alt="Huellas del Sur" width="220"/>
 
-Huellas del Sur es una plataforma web orientada a facilitar la adopción responsable de animales, conectando refugios de Bahía Blanca y localidades cercanas con personas interesadas en adoptar.
+  <h1>Huellas del Sur</h1>
+
+  <p><strong>Conectamos huellas con hogares.</strong></p>
+
+  <p>
+    Plataforma web de adopción responsable de animales.<br/>
+    Conectamos refugios y adoptantes de Bahía Blanca y la región.
+  </p>
+
+  <p>
+    Trabajo Final Integrador · Grupo 13 · Tecnicatura Universitaria en Programación · 2026
+  </p>
+
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Express-5-404040?style=flat-square&logo=express&logoColor=white"/>
+  <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white"/>
+
+</div>
+
+## Índice
+
+- [Proyecto académico](#proyecto-académico)
+- [Objetivos](#objetivos)
+- [Alcance del prototipo V1](#alcance-del-prototipo-v1)
+- [Funcionalidades implementadas](#funcionalidades-implementadas)
+- [Roles de usuario](#roles-de-usuario)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Requisitos previos](#requisitos-previos)
+- [Instalación](#instalación)
+- [Variables de entorno](#variables-de-entorno)
+- [Ejecución local](#ejecución-local)
+- [Usuarios de prueba](#usuarios-de-prueba)
+- [Comandos disponibles](#comandos-disponibles)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Identidad visual](#identidad-visual)
+- [Control de versiones](#control-de-versiones)
+- [Despliegue](#despliegue)
+- [Limitaciones del prototipo](#limitaciones-del-prototipo)
+- [Documentación complementaria](#documentación-complementaria)
+- [Estado del proyecto](#estado-del-proyecto)
 
 ## Proyecto académico
 
