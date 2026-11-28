@@ -78,6 +78,10 @@ a {
   flex: 1;
 }
 
+.page-container .card{
+  background-color: #f2f4ef;
+}
+
 /* FOOTER */
 
 .site-footer {
@@ -136,8 +140,8 @@ a {
 }
 
 .btn-secondary {
-  background-color: #e8f1e8;
-  color: #26382f;
+  background-color: #416b54;
+  color: #ffffff;
 }
 
 .btn-secondary:hover {
