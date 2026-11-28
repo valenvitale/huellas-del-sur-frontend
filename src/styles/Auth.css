@@ -140,3 +140,29 @@
 .btn-logout:hover {
     background-color: #fee2e2;
 }
+
+.perfil-gestion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.perfil-gestion h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.auth-bottom .btn-logout {
+    background-color: #fce8e8;
+    color: #b91c1c;
+    border: 1px solid #efc5c5;
+    transition: background-color 0.2s ease;
+}
+
+.auth-bottom .btn-logout:hover {
+    background-color: #f5caca;
+    color: #991b1b;
+}
