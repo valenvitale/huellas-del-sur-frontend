@@ -38,5 +38,5 @@ export interface RefugioResponse {
 export interface EliminarRefugioResponse {
     msg: string;
     code: number;
-    data: unknown;
+    data: null;
 }
