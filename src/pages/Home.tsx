@@ -1,12 +1,50 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import Card from "../components/ui/Card";
+import AnimalCard from "../components/animales/AnimalCard";
+import type { AnimalCatalogo } from "../types/Animal";
+import { obtenerAnimales } from "../services/animalesService";
+
+import "../styles/Home.css";
+import "../styles/Animales.css";
 
 export default function Home() {
   const navigate = useNavigate();
   const [busqueda, setBusqueda] = useState("");
+  const [animalesDestacados, setAnimalesDestacados] = useState<AnimalCatalogo[]>([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let activo = true;
+
+    obtenerAnimales({
+      estado: "disponible",
+      page: 1,
+      limit: 3
+    })
+      .then((respuesta) => {
+        if (activo) {
+          setAnimalesDestacados(respuesta.data.animales);
+        }
+      })
+      .catch(() => {
+        if (activo) {
+          setError("Error al obtener los animales.");
+        }
+      })
+      .finally(() => {
+        if (activo) {
+          setCargando(false);
+        }
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, []);
 
   function buscarAnimal() {
     const texto = busqueda.trim().toLowerCase();
@@ -32,9 +70,7 @@ export default function Home() {
 
       <Card>
         <h2>Encontrá a tu compañero ideal</h2>
-        <p>
-          Conocé a los animales que esperan un hogar.
-        </p>
+        <p>Conocé a los animales que esperan un hogar.</p>
 
         <form
           onSubmit={(e) => {
@@ -64,6 +100,32 @@ export default function Home() {
           </div>
         </form>
       </Card>
+
+      <section className="home-destacados">
+        <h2>Animales destacados</h2>
+        <p>Conocé a quienes están esperando un hogar.</p>
+
+        {cargando && <p>Cargando animales...</p>}
+
+        {error && <p>{error}</p>}
+
+        {!cargando && !error && animalesDestacados.length === 0 && (
+          <p>No hay animales disponibles.</p>
+        )}
+
+        <div className="home-animales-grid">
+          {animalesDestacados.map((animal) => (
+            <AnimalCard
+              key={animal.id}
+              animal={animal}
+            />
+          ))}
+        </div>
+
+        <Button onClick={() => navigate("/animales")}>
+          Ver todos los animales
+        </Button>
+      </section>
     </section>
   );
 }
