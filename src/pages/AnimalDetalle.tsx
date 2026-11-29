@@ -7,6 +7,7 @@ import "../styles/AnimalDetalle.css";
 import { useAuth } from "../hooks/useAuth";
 import { existeSolicitudActiva } from "../services/solicitudesService";
 import { Heart } from "lucide-react";
+import BotonFavorito from "../components/animales/BotonFavorito";
 
 const estados = {
     disponible: "Disponible",
@@ -232,6 +233,18 @@ export default function AnimalDetalle() {
                     <h2>Sobre {animal.nombre}</h2>
 
                     <p>{animal.descripcion}</p>
+
+                    {usuario?.rol === "adoptante" && (
+                        <div className="animal-detalle-favorito">
+                            <BotonFavorito
+                                key={`${usuario.id}-${animal.id}`}
+                                animalId={animal.id}
+                                animalNombre={animal.nombre}
+                            />
+
+                            <span>Mis favoritos</span>
+                        </div>
+                    )}
 
                     <div className="animal-detalle-adopcion">
                         {puedeSolicitarAdopcion && (

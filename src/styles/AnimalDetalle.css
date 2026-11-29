@@ -1,3 +1,7 @@
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
 .animal-detalle {
     max-width: 1100px;
     margin: 0 auto;
@@ -5,7 +9,9 @@
     color: #26382f;
 }
 
-/* Volver al catálogo */
+/* ========================================
+   NAVEGACIÓN
+======================================== */
 
 .animal-detalle-volver {
     display: inline-block;
@@ -19,23 +25,25 @@
     text-decoration: underline;
 }
 
-/* Información principal */
+/* ========================================
+   INFORMACIÓN PRINCIPAL
+======================================== */
 
 .animal-detalle-principal {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+    padding: 24px;
     background: #ffffff;
     border-radius: 20px;
-    padding: 24px;
     box-shadow: 0 4px 20px rgba(38, 56, 47, 0.08);
 }
 
 .animal-detalle-imagen-container {
-    overflow: hidden;
-    border-radius: 16px;
-    background: #f6f3ec;
     aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f6f3ec;
+    border-radius: 16px;
 }
 
 .animal-detalle-imagen {
@@ -53,28 +61,30 @@
 }
 
 .animal-detalle-informacion h1 {
-    font-size: clamp(28px, 4vw, 42px);
-    color: #26382f;
     margin: 16px 0 8px;
+    color: #26382f;
+    font-size: clamp(28px, 4vw, 42px);
 }
 
 .animal-detalle-especie {
+    margin: 0 0 24px;
     color: #68766d;
     font-size: 17px;
     text-transform: capitalize;
-    margin: 0 0 24px;
 }
 
 .animal-detalle-informacion h2 {
-    font-size: 21px;
     margin: 24px 0 8px;
+    font-size: 21px;
 }
 
 .animal-detalle-informacion p {
     line-height: 1.7;
 }
 
-/* Estado de adopción */
+/* ========================================
+   ESTADOS DE ADOPCIÓN
+======================================== */
 
 .animal-detalle .animal-status {
     display: inline-flex;
@@ -100,7 +110,9 @@
     color: #365b85;
 }
 
-/* Características principales */
+/* ========================================
+   CARACTERÍSTICAS PRINCIPALES
+======================================== */
 
 .animal-detalle-caracteristicas {
     display: grid;
@@ -120,16 +132,62 @@
 }
 
 .animal-detalle-caracteristicas span {
-    font-size: 13px;
     color: #68766d;
+    font-size: 13px;
 }
 
 .animal-detalle-caracteristicas strong {
-    font-size: 16px;
     color: #26382f;
+    font-size: 16px;
 }
 
-/* Secciones secundarias */
+/* ========================================
+   ACCIONES DE ADOPCIÓN
+======================================== */
+
+.animal-detalle-adopcion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.animal-detalle-adopcion .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+}
+
+.animal-detalle-aviso-adopcion {
+    width: 100%;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    background: #e8f1e8;
+    color: #416b54;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   FAVORITOS
+======================================== */
+
+.animal-detalle-favorito {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #416b54;
+    font-weight: 600;
+}
+
+/* ========================================
+   SECCIONES SECUNDARIAS
+======================================== */
 
 .animal-detalle-secciones {
     display: grid;
@@ -140,31 +198,33 @@
 
 .animal-detalle-card {
     min-width: 0;
+    padding: 28px;
     background: #ffffff;
     border-radius: 18px;
-    padding: 28px;
     box-shadow: 0 4px 20px rgba(38, 56, 47, 0.08);
 }
 
 .animal-detalle-card h2 {
+    margin: 0 0 20px;
     color: #416b54;
     font-size: 22px;
-    margin: 0 0 20px;
 }
 
 .animal-detalle-card h3 {
-    font-size: 17px;
     margin: 24px 0 10px;
+    font-size: 17px;
 }
 
 .animal-detalle-card p {
+    margin: 0;
     color: #68766d;
     line-height: 1.7;
-    margin: 0;
     overflow-wrap: anywhere;
 }
 
-/* Salud y compatibilidad */
+/* ========================================
+   SALUD Y COMPATIBILIDAD
+======================================== */
 
 .animal-detalle-datos {
     margin: 0;
@@ -181,18 +241,20 @@
 }
 
 .animal-detalle-datos dt {
-    font-size: 15px;
     color: #68766d;
+    font-size: 15px;
 }
 
 .animal-detalle-datos dd {
     margin: 0;
+    color: #416b54;
     font-size: 15px;
     font-weight: 600;
-    color: #416b54;
 }
 
-/* Refugio responsable */
+/* ========================================
+   REFUGIO RESPONSABLE
+======================================== */
 
 .animal-detalle-refugio {
     margin-top: 24px;
@@ -205,22 +267,125 @@
     color: #26382f;
 }
 
-/* Estados de carga y error */
+/* ========================================
+   ACCIONES DE ADMINISTRACIÓN
+======================================== */
+
+.animal-detalle-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.animal-detalle-acciones .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* Botón de eliminación */
+
+.btn-danger {
+    background: #b94040;
+    color: #ffffff;
+    border: 1px solid #b94040;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #9e3030;
+    border-color: #9e3030;
+}
+
+.btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   MODAL DE CONFIRMACIÓN
+======================================== */
+
+.eliminar-animal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(38, 56, 47, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.eliminar-animal-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    padding: 32px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.eliminar-animal-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: #fff0f0;
+    color: #b94040;
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.eliminar-animal-modal h2 {
+    margin: 0 0 16px;
+    color: #26382f;
+}
+
+.eliminar-animal-modal p {
+    color: #68766d;
+    line-height: 1.6;
+}
+
+.eliminar-animal-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ========================================
+   ESTADOS DE CARGA Y ERROR
+======================================== */
 
 .animal-detalle-mensaje {
     max-width: 700px;
     margin: 48px auto;
     padding: 40px 24px;
-    text-align: center;
     background: #f6f3ec;
     border-radius: 16px;
+    text-align: center;
 }
 
 .animal-detalle-mensaje p {
     margin-bottom: 24px;
 }
 
-/* Diseño responsive */
+/* ========================================
+   DISEÑO RESPONSIVE
+======================================== */
+
+/* Tablet */
 
 @media (max-width: 900px) {
     .animal-detalle-principal {
@@ -231,6 +396,8 @@
         padding: 22px;
     }
 }
+
+/* Celular */
 
 @media (max-width: 700px) {
     .animal-detalle {
@@ -257,35 +424,6 @@
     }
 }
 
-@media (max-width: 400px) {
-    .animal-detalle-caracteristicas {
-        gap: 6px;
-    }
-
-    .animal-detalle-caracteristicas strong {
-        font-size: 14px;
-    }
-
-    .animal-detalle-card {
-        padding: 18px;
-    }
-}
-
-.animal-detalle-acciones {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.animal-detalle-acciones .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    box-sizing: border-box;
-}
-
 @media (max-width: 600px) {
     .animal-detalle-acciones {
         flex-direction: column;
@@ -294,82 +432,6 @@
     .animal-detalle-acciones .btn {
         width: 100%;
     }
-}
-
-/* Botón de eliminación */
-
-.btn-danger {
-    background: #b94040;
-    color: #ffffff;
-    border: 1px solid #b94040;
-}
-
-.btn-danger:hover:not(:disabled) {
-    background: #9e3030;
-    border-color: #9e3030;
-}
-
-.btn-danger:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* Ventana de confirmación */
-
-.eliminar-animal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(38, 56, 47, 0.55);
-    backdrop-filter: blur(3px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.eliminar-animal-modal {
-    width: 100%;
-    max-width: 460px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 32px;
-    text-align: center;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-
-.eliminar-animal-icono {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #fff0f0;
-    color: #b94040;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-.eliminar-animal-modal h2 {
-    color: #26382f;
-    margin: 0 0 16px;
-}
-
-.eliminar-animal-modal p {
-    color: #68766d;
-    line-height: 1.6;
-}
-
-.eliminar-animal-acciones {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 28px;
 }
 
 @media (max-width: 500px) {
@@ -382,30 +444,18 @@
     }
 }
 
-/* Acciones de adopción */
+/* Pantallas pequeñas */
 
-.animal-detalle-adopcion {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 24px;
-}
+@media (max-width: 400px) {
+    .animal-detalle-caracteristicas {
+        gap: 6px;
+    }
 
-.animal-detalle-adopcion .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 24px;
-}
+    .animal-detalle-caracteristicas strong {
+        font-size: 14px;
+    }
 
-.animal-detalle-aviso-adopcion {
-    background-color: #e8f1e8;
-    color: #416b54;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    width: 100%;
+    .animal-detalle-card {
+        padding: 18px;
+    }
 }

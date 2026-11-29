@@ -151,6 +151,13 @@ export default function Perfil() {
                         >
                             Mis solicitudes
                         </Button>
+
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate("/mis-favoritos")}
+                        >
+                            Mis favoritos
+                        </Button>
                     </div>
                 )}
 
