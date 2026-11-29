@@ -1,0 +1,193 @@
+.solicitar-adopcion {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.solicitar-adopcion-volver {
+    display: inline-block;
+    color: #416b54;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
+}
+
+.solicitar-adopcion-volver:hover {
+    text-decoration: underline;
+}
+
+/* Encabezado */
+
+.solicitar-adopcion-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.solicitar-adopcion-heading svg {
+    color: #d99166;
+    margin-bottom: 12px;
+}
+
+.solicitar-adopcion-heading h1 {
+    color: #26382f;
+    margin-bottom: 8px;
+}
+
+.solicitar-adopcion-heading p {
+    color: #68766d;
+}
+
+/* Tarjeta principal */
+
+.solicitar-adopcion-card {
+    padding: 32px;
+    background-color: #ffffff;
+    border-radius: 16px;
+}
+
+/* Resumen del animal */
+
+.solicitar-adopcion-resumen {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: #f2f4ef;
+    border-radius: 12px;
+    margin-bottom: 28px;
+}
+
+.solicitar-adopcion-resumen img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.solicitar-adopcion-resumen h2 {
+    color: #26382f;
+    margin: 0 0 6px;
+}
+
+.solicitar-adopcion-resumen p {
+    color: #68766d;
+    margin: 4px 0;
+    text-transform: capitalize;
+}
+
+/* Cuestionario */
+
+.solicitar-adopcion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.solicitar-adopcion-form h2 {
+    color: #416b54;
+    margin: 0;
+}
+
+.solicitar-adopcion-form p {
+    line-height: 1.6;
+    margin: 0;
+}
+
+.solicitar-adopcion-ayuda {
+    color: #68766d;
+    font-size: 0.85rem;
+}
+
+.solicitar-adopcion-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.solicitar-adopcion-campo label {
+    font-weight: 600;
+    color: #26382f;
+}
+
+.solicitar-adopcion-campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #d6dfd8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #26382f;
+    font: inherit;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.solicitar-adopcion-campo textarea:focus {
+    outline: none;
+    border-color: #416b54;
+    box-shadow: 0 0 0 3px #e8f1e8;
+}
+
+.solicitar-adopcion-campo .campo-obligatorio {
+    color: #b45335;
+}
+
+.solicitar-adopcion-campo .campo-opcional {
+    color: #68766d;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+/* Aviso de adopción responsable */
+
+.solicitar-adopcion-aviso {
+    background-color: #f6f3ec;
+    border-left: 4px solid #d99166;
+    border-radius: 8px;
+    padding: 16px;
+    color: #26382f;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Botones */
+
+.solicitar-adopcion-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 600px) {
+    .solicitar-adopcion {
+        padding: 16px 8px 32px;
+    }
+
+    .solicitar-adopcion-card {
+        padding: 20px;
+    }
+
+    .solicitar-adopcion-resumen {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .solicitar-adopcion-resumen img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .solicitar-adopcion-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .solicitar-adopcion-acciones .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}

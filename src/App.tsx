@@ -19,6 +19,9 @@ import EncuestasRefugio from "./pages/EncuestasRefugio";
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
 import Usuarios from "./pages/Usuarios";
+import SolicitarAdopcion from "./pages/SolicitarAdopcion";
+import MisSolicitudes from "./pages/MisSolicitudes";
+import MisFavoritos from "./pages/MisFavoritos";
 
 function App() {
   return (
@@ -42,8 +45,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
             <Route
-                path="/recuperar-password"
-                element={<RecuperarPassword />}
+              path="/recuperar-password"
+              element={<RecuperarPassword />}
             />
             <Route path="/perfil" element={<Perfil />} />
             <Route path="/animales" element={<Animales />} />
@@ -55,6 +58,9 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/usuarios" element={<Usuarios />} />
+            <Route path="/animales/:id/solicitar-adopcion" element={<SolicitarAdopcion />} />
+            <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
+            <Route path="/mis-favoritos" element={<MisFavoritos />} />
           </Routes>
         </PageContainer>
 

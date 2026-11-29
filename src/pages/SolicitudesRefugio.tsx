@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import type { Solicitud, EstadoSolicitud } from "../types/Solicitud";
 import type { Animal } from "../types/Animal";
-import { solicitudesMock } from "../mocks/solicitudes.mock";
+import {
+    obtenerSolicitudes,
+    actualizarEstadoSolicitud
+} from "../services/solicitudesService";
 import { usuariosMock } from "../mocks/usuarios.mock";
 import { obtenerAnimales } from "../services/animalesService";
 import Card from "../components/ui/Card";
@@ -14,7 +17,9 @@ export default function SolicitudesRefugio() {
     const { usuario } = useAuth();
     const navigate = useNavigate();
 
-    const [solicitudes, setSolicitudes] = useState<Solicitud[]>(solicitudesMock);
+    const [solicitudes, setSolicitudes] = useState<Solicitud[]>(
+        obtenerSolicitudes
+    );
     const [animales, setAnimales] = useState<Animal[]>([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
@@ -66,22 +71,34 @@ export default function SolicitudesRefugio() {
         id: string,
         nuevoEstado: EstadoSolicitud
     ) {
-        setSolicitudes((prev) => {
-            return prev.map((solicitud) => {
-                if (solicitud.id === id) {
-                    return {
-                        ...solicitud,
-                        estado: nuevoEstado
-                    };
-                }
+        if (!refugioId) {
+            return;
+        }
 
-                return solicitud;
-            });
-        });
+        setMensaje("");
+        setError("");
 
-        setMensaje("Estado de la solicitud actualizado correctamente.");
+        try {
+            const actualizadas = actualizarEstadoSolicitud(
+                id,
+                refugioId,
+                nuevoEstado
+            );
+
+            setSolicitudes(actualizadas);
+
+            setMensaje(
+                "Estado de la solicitud actualizado correctamente."
+            );
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "No se pudo actualizar la solicitud."
+            );
+        }
     }
-
+    
     if (!usuario) {
         return <Navigate to="/login" replace />;
     }
