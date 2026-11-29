@@ -23,6 +23,8 @@ import SolicitarAdopcion from "../pages/SolicitarAdopcion";
 import MisSolicitudes from "../pages/MisSolicitudes";
 import MisFavoritos from "../pages/MisFavoritos";
 
+import NotFound from "../pages/NotFound";
+
 export default function AppRouter() {
     return (
         <Routes>
@@ -148,6 +150,9 @@ export default function AppRouter() {
                     </RutaProtegida>
                 }
             />
+
+            {/* Página no encontrada */}
+            <Route path="*" element={<NotFound />} />
         </Routes>
     );
 }
