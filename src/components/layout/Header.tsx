@@ -75,6 +75,14 @@ export default function Header() {
 
                     {autenticado && usuario ? (
                         <>
+                            {/* Dashboard de usuario autenticado */}
+                            <NavLink
+                                to="/dashboard"
+                                onClick={cerrarMenu}
+                            >
+                                Dashboard
+                            </NavLink>
+
                             {/* Navegación del adoptante */}
                             {usuario.rol === "adoptante" && (
                                 <>
@@ -111,6 +119,16 @@ export default function Header() {
                                         Encuestas
                                     </NavLink>
                                 </>
+                            )}
+
+                            {/* Navegación del administrador */}
+                            {usuario.rol === "administrador" && (
+                                <NavLink
+                                    to="/admin"
+                                    onClick={cerrarMenu}
+                                >
+                                    Administración
+                                </NavLink>
                             )}
 
                             {/* Perfil de usuario */}

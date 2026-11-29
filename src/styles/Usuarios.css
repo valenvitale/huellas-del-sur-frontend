@@ -1,0 +1,164 @@
+.usuarios-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.usuarios-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.usuarios-heading h1 {
+    color: #26382F;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.usuarios-heading p {
+    color: #68766D;
+    font-size: 16px;
+}
+
+.usuarios-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
+    gap: 18px;
+    padding: 24px;
+    background-color: #f2f4ef;
+    border: 1px solid #E5E5DD;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.usuarios-filtro-rol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.usuarios-filtro-rol label {
+    font-weight: 600;
+    color: #26382F;
+}
+
+.usuarios-filtro-rol select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #D5DDD6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #26382F;
+    font: inherit;
+}
+
+.usuarios-filtros button {
+    min-height: 44px;
+}
+
+.usuarios-resultados {
+    color: #68766D;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.usuarios-tabla-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E2E8E3;
+    border-radius: 12px;
+}
+
+.usuarios-tabla {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+.usuarios-tabla th {
+    background-color: #416B54;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: left;
+}
+
+.usuarios-tabla td {
+    padding: 16px;
+    border-bottom: 1px solid #E2E8E3;
+    color: #26382F;
+}
+
+.usuarios-tabla tbody tr:nth-child(even) {
+    background-color: #F6F8F5;
+}
+
+.usuarios-tabla tbody tr:hover {
+    background-color: #E8F1E8;
+}
+
+.usuario-rol {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.usuario-rol-administrador {
+    background-color: #E8EDF5;
+    color: #526B91;
+}
+
+.usuario-rol-adoptante {
+    background-color: #E8F1E8;
+    color: #416B54;
+}
+
+.usuario-rol-refugio {
+    background-color: #FFF0DC;
+    color: #946020;
+}
+
+.usuarios-mensaje {
+    text-align: center;
+    padding: 32px;
+    background-color: #F6F3EC;
+    border-radius: 16px;
+    color: #68766D;
+}
+
+.usuarios-acciones {
+    margin-top: 28px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .usuarios-filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+    .usuarios-page {
+        padding-top: 20px;
+    }
+
+    .usuarios-filtros {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .usuarios-acciones button {
+        width: 100%;
+    }
+}

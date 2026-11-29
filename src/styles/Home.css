@@ -1,0 +1,27 @@
+.home-destacados {
+    margin-top: 32px;
+}
+
+.home-animales-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 20px 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .home-animales-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+    .home-animales-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

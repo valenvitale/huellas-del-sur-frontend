@@ -25,6 +25,10 @@ import MisFavoritos from "../pages/MisFavoritos";
 
 import NotFound from "../pages/NotFound";
 
+import Dashboard from "../pages/Dashboard";
+import Admin from "../pages/Admin";
+import Usuarios from "../pages/Usuarios";
+
 export default function AppRouter() {
     return (
         <Routes>
@@ -147,6 +151,36 @@ export default function AppRouter() {
                 element={
                     <RutaProtegida rolesPermitidos={["adoptante"]}>
                         <MisFavoritos />
+                    </RutaProtegida>
+                }
+            />
+
+            {/* Dashboard de usuario autenticado */}
+            <Route
+                path="/dashboard"
+                element={
+                    <RutaProtegida>
+                        <Dashboard />
+                    </RutaProtegida>
+                }
+            />
+
+            {/* Administración */}
+
+            <Route
+                path="/admin"
+                element={
+                    <RutaProtegida rolesPermitidos={["administrador"]}>
+                        <Admin />
+                    </RutaProtegida>
+                }
+            />
+
+            <Route
+                path="/usuarios"
+                element={
+                    <RutaProtegida rolesPermitidos={["administrador"]}>
+                        <Usuarios />
                     </RutaProtegida>
                 }
             />

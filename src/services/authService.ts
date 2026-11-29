@@ -94,3 +94,7 @@ export function actualizarPerfil(
 
     return obtenerUsuarioSinPassword(usuario);
 }
+
+export function obtenerUsuarios(): Usuario[] {
+    return usuarios.map(obtenerUsuarioSinPassword);
+}
