@@ -1,9 +1,12 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../hooks/useAuth"
+import { useAuth } from "../../hooks/useAuth";
 import logo from "../../assets/logo.png";
 
 export default function Header() {
     const { usuario, autenticado, logout } = useAuth();
+    console.log("Usuario:", usuario);
+console.log("Autenticado:", autenticado);
+console.log("Rol:", usuario?.rol);
     const navigate = useNavigate();
 
     function cerrarSesion() {
@@ -38,6 +41,16 @@ export default function Header() {
 
                     {autenticado && usuario ? (
                         <>
+                            <NavLink to="/dashboard">
+                                Dashboard
+                            </NavLink>
+
+                            {usuario.rol === "administrador" && (
+                                <NavLink to="/admin">
+                                    Administración
+                                </NavLink>
+                            )}
+
                             <NavLink
                                 to="/perfil"
                                 className="header-profile"
