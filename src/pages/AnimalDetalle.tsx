@@ -5,6 +5,8 @@ import ConfirmarEliminacion from "../components/animales/ConfirmarEliminacion";
 import type { AnimalCatalogo } from "../types/Animal";
 import "../styles/AnimalDetalle.css";
 import { useAuth } from "../hooks/useAuth";
+import { existeSolicitudActiva } from "../services/solicitudesService";
+import { Heart } from "lucide-react";
 
 const estados = {
     disponible: "Disponible",
@@ -51,6 +53,18 @@ export default function AnimalDetalle() {
             Boolean(usuario.refugioId) &&
             usuario.refugioId === animal?.refugioId
         );
+
+    const esAdoptante = usuario?.rol === "adoptante";
+
+    const tieneSolicitudActiva =
+        usuario && animal && esAdoptante
+            ? existeSolicitudActiva(usuario.id, animal.id)
+            : false;
+
+    const puedeSolicitarAdopcion =
+        esAdoptante &&
+        animal?.estado === "disponible" &&
+        !tieneSolicitudActiva;    
 
     useEffect(() => {
         let activo = true;
@@ -218,6 +232,55 @@ export default function AnimalDetalle() {
                     <h2>Sobre {animal.nombre}</h2>
 
                     <p>{animal.descripcion}</p>
+
+                    <div className="animal-detalle-adopcion">
+                        {puedeSolicitarAdopcion && (
+                            <Link
+                                to={`/animales/${animal.id}/solicitar-adopcion`}
+                                className="btn btn-primary"
+                            >
+                                <Heart size={20} />
+
+                                {animal.sexo === "hembra"
+                                    ? "Quiero adoptarla"
+                                    : "Quiero adoptarlo"}
+                            </Link>
+                        )}
+
+                        {!usuario && animal.estado === "disponible" && (
+                            <Link to="/login" className="btn btn-primary">
+                                <Heart size={20} />
+                                Ingresá para adoptar
+                            </Link>
+                        )}
+
+                        {esAdoptante && tieneSolicitudActiva && (
+                            <>
+                                <p className="animal-detalle-aviso-adopcion">
+                                    Ya tenés una solicitud activa para {animal.nombre}.
+                                </p>
+
+                                <Link
+                                    to="/mis-solicitudes"
+                                    className="btn btn-secondary"
+                                >
+                                    Ver mis solicitudes
+                                </Link>
+                            </>
+                        )}
+
+                        {animal.estado === "en_proceso" && (
+                            <p className="animal-detalle-aviso-adopcion">
+                                {animal.nombre} se encuentra en proceso de adopción.
+                            </p>
+                        )}
+
+                        {animal.estado === "adoptado" && (
+                            <p className="animal-detalle-aviso-adopcion">
+                                ¡{animal.nombre} ya encontró una familia!
+                            </p>
+                        )}
+                    </div>
                 </div>
             </div>
 
