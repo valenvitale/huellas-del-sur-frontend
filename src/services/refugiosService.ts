@@ -5,7 +5,7 @@ import type {
     EliminarRefugioResponse,
 } from "../types/Refugio";
 
-const API_URL = "http://localhost:3000/api/v1/refugios";
+const API_URL = `${import.meta.env.VITE_API_URL}/refugios`;
 
 // Obtener listado de refugios
 export async function obtenerRefugios(
