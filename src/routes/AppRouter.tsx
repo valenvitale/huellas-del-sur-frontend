@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import RutaProtegida from "./RutaProtegida";
 
 import Home from "../pages/Home";
 import Refugios from "../pages/Refugios";
@@ -25,64 +26,127 @@ import MisFavoritos from "../pages/MisFavoritos";
 export default function AppRouter() {
     return (
         <Routes>
-            {/* Inicio */}
-            <Route path="/" element={<Home />} />
+            {/* Rutas públicas */}
 
-            {/* Autenticación y perfil */}
+            <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
+
             <Route
                 path="/recuperar-password"
                 element={<RecuperarPassword />}
             />
-            <Route path="/perfil" element={<Perfil />} />
 
-            {/* Animales */}
             <Route path="/animales" element={<Animales />} />
-            <Route path="/animales/nuevo" element={<AnimalNuevo />} />
             <Route path="/animales/:id" element={<AnimalDetalle />} />
+
+            <Route path="/refugios" element={<Refugios />} />
+            <Route path="/refugios/:id" element={<RefugioDetalle />} />
+
+            {/* Perfil de usuario autenticado */}
+
+            <Route
+                path="/perfil"
+                element={
+                    <RutaProtegida>
+                        <Perfil />
+                    </RutaProtegida>
+                }
+            />
+
+            {/* Gestión de animales */}
+
+            <Route
+                path="/animales/nuevo"
+                element={
+                    <RutaProtegida
+                        rolesPermitidos={["refugio", "administrador"]}
+                    >
+                        <AnimalNuevo />
+                    </RutaProtegida>
+                }
+            />
+
             <Route
                 path="/animales/:id/editar"
-                element={<AnimalEditar />}
+                element={
+                    <RutaProtegida
+                        rolesPermitidos={["refugio", "administrador"]}
+                    >
+                        <AnimalEditar />
+                    </RutaProtegida>
+                }
             />
 
-            {/* Refugios */}
-            <Route path="/refugios" element={<Refugios />} />
+            {/* Gestión de refugios */}
+
             <Route
                 path="/refugios/nuevo"
-                element={<FormularioRefugio />}
+                element={
+                    <RutaProtegida rolesPermitidos={["administrador"]}>
+                        <FormularioRefugio />
+                    </RutaProtegida>
+                }
             />
-            <Route
-                path="/refugios/:id"
-                element={<RefugioDetalle />}
-            />
+
             <Route
                 path="/refugios/:id/editar"
-                element={<FormularioRefugio />}
+                element={
+                    <RutaProtegida
+                        rolesPermitidos={["refugio", "administrador"]}
+                    >
+                        <FormularioRefugio />
+                    </RutaProtegida>
+                }
             />
 
-            {/* Gestión del refugio */}
+            {/* Rutas exclusivas del refugio */}
+
             <Route
                 path="/refugio/solicitudes"
-                element={<SolicitudesRefugio />}
-            />
-            <Route
-                path="/refugio/encuestas"
-                element={<EncuestasRefugio />}
+                element={
+                    <RutaProtegida rolesPermitidos={["refugio"]}>
+                        <SolicitudesRefugio />
+                    </RutaProtegida>
+                }
             />
 
-            {/* Gestión del adoptante */}
+            <Route
+                path="/refugio/encuestas"
+                element={
+                    <RutaProtegida rolesPermitidos={["refugio"]}>
+                        <EncuestasRefugio />
+                    </RutaProtegida>
+                }
+            />
+
+            {/* Rutas exclusivas del adoptante */}
+
             <Route
                 path="/animales/:id/solicitar-adopcion"
-                element={<SolicitarAdopcion />}
+                element={
+                    <RutaProtegida rolesPermitidos={["adoptante"]}>
+                        <SolicitarAdopcion />
+                    </RutaProtegida>
+                }
             />
+
             <Route
                 path="/mis-solicitudes"
-                element={<MisSolicitudes />}
+                element={
+                    <RutaProtegida rolesPermitidos={["adoptante"]}>
+                        <MisSolicitudes />
+                    </RutaProtegida>
+                }
             />
+
             <Route
                 path="/mis-favoritos"
-                element={<MisFavoritos />}
+                element={
+                    <RutaProtegida rolesPermitidos={["adoptante"]}>
+                        <MisFavoritos />
+                    </RutaProtegida>
+                }
             />
         </Routes>
     );
