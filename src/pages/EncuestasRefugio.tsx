@@ -1,6 +1,9 @@
 import { useState } from "react";
 import type { Encuesta, EstadoEncuesta } from "../types/Encuesta";
-import { encuestasMock } from "../mocks/encuestas.mock";
+import {
+    obtenerEncuestas,
+    actualizarEncuesta
+} from "../services/encuestasService";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import "../styles/EncuestasRefugio.css";
@@ -11,7 +14,9 @@ export default function EncuestasRefugio() {
     const { usuario } = useAuth();
     const navigate = useNavigate();
 
-    const [encuestas, setEncuestas] = useState<Encuesta[]>(encuestasMock);
+    const [encuestas, setEncuestas] = useState<Encuesta[]>(
+        obtenerEncuestas
+    );
     const [mensaje, setMensaje] = useState("");
     const [error, setError] = useState("");
 
@@ -83,37 +88,35 @@ export default function EncuestasRefugio() {
         id: string,
         nuevoEstado: EstadoEncuesta
     ) {
-        setEncuestas((prev) => {
-            return prev.map((encuesta) => {
-                if (encuesta.id === id) {
-                    return {
-                        ...encuesta,
-                        estado: nuevoEstado
-                    };
-                }
-
-                return encuesta;
-            });
-        });
+        setEncuestas((prev) =>
+            prev.map((encuesta) =>
+                encuesta.id === id
+                    ? { ...encuesta, estado: nuevoEstado }
+                    : encuesta
+            )
+        );
 
         setError("");
-        setMensaje("Estado de la encuesta actualizado correctamente.");
+        setMensaje("");
     }
 
     function guardarCambios(encuesta: Encuesta) {
         setMensaje("");
         setError("");
 
-        const preguntasInvalidas = encuesta.preguntas.some(
-            (pregunta) => pregunta.contenido.trim() === ""
-        );
+        try {
+            actualizarEncuesta(encuesta);
 
-        if (preguntasInvalidas) {
-            setError("Las preguntas no pueden estar vacías.");
-            return;
+            setMensaje(
+                "Cambios guardados correctamente de forma simulada."
+            );
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "No se pudieron guardar los cambios."
+            );
         }
-
-        setMensaje("Cambios guardados correctamente de forma simulada.");
     }
 
     if (!usuario) {

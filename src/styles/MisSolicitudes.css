@@ -1,0 +1,224 @@
+.mis-solicitudes {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.mis-solicitudes-volver {
+    display: inline-block;
+    color: #416b54;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
+}
+
+.mis-solicitudes-volver:hover {
+    text-decoration: underline;
+}
+
+/* Encabezado */
+
+.mis-solicitudes-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.mis-solicitudes-heading svg {
+    color: #d99166;
+    margin-bottom: 12px;
+}
+
+.mis-solicitudes-heading h1 {
+    color: #26382f;
+    margin-bottom: 8px;
+}
+
+.mis-solicitudes-heading p {
+    color: #68766d;
+}
+
+/* Mensajes */
+
+.mis-solicitudes-exito {
+    background-color: #e8f1e8;
+    color: #416b54;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.mis-solicitudes-total {
+    color: #68766d;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* Listado de solicitudes */
+
+.mis-solicitudes-listado {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mis-solicitudes-card {
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 16px;
+}
+
+.mis-solicitudes-animal {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.mis-solicitudes-animal img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.mis-solicitudes-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mis-solicitudes-info h2 {
+    color: #26382f;
+    margin: 0 0 8px;
+}
+
+.mis-solicitudes-info p {
+    color: #68766d;
+    margin: 4px 0;
+    text-transform: capitalize;
+}
+
+/* Estados de las solicitudes */
+
+.solicitud-estado {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.solicitud-estado-pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.solicitud-estado-evaluacion {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.solicitud-estado-aprobada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.solicitud-estado-rechazada {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.solicitud-estado-finalizada {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+/* Respuestas del cuestionario */
+
+.mis-solicitudes-respuestas {
+    background-color: #f2f4ef;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.mis-solicitudes-respuestas summary {
+    cursor: pointer;
+    color: #416b54;
+    font-weight: 600;
+}
+
+.mis-solicitudes-respuestas div {
+    padding-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+.mis-solicitudes-respuestas strong {
+    color: #26382f;
+}
+
+.mis-solicitudes-respuestas p {
+    color: #68766d;
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
+/* Acciones */
+
+.mis-solicitudes-acciones {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* Estado vacío */
+
+.mis-solicitudes-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 48px 24px;
+}
+
+.mis-solicitudes-vacio svg {
+    color: #d99166;
+}
+
+.mis-solicitudes-vacio h2 {
+    color: #26382f;
+    margin: 0;
+}
+
+.mis-solicitudes-vacio p {
+    color: #68766d;
+    margin: 0;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 600px) {
+    .mis-solicitudes {
+        padding: 16px 8px 32px;
+    }
+
+    .mis-solicitudes-card {
+        padding: 16px;
+    }
+
+    .mis-solicitudes-animal {
+        gap: 16px;
+    }
+
+    .mis-solicitudes-animal img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .mis-solicitudes-acciones .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}

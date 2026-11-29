@@ -1,8 +1,11 @@
 import type { AnimalCatalogo } from "../../types/Animal";
 import { Link } from "react-router-dom";
+import BotonFavorito from "./BotonFavorito";
+import { useAuth } from "../../hooks/useAuth";
 
 interface AnimalCardProps {
     animal: AnimalCatalogo;
+    onCambioFavorito?: (favorito: boolean) => void;
 }
 
 const estados = {
@@ -19,7 +22,12 @@ const tamanios = {
 
 const imagenRespaldo = "/imagenes/animales/sin-imagen.svg";
 
-export default function AnimalCard({ animal }: AnimalCardProps) {
+export default function AnimalCard({
+    animal,
+    onCambioFavorito
+}: AnimalCardProps) {
+    const { usuario } = useAuth();
+
     return (
         <article
             className={`animal-card ${
@@ -36,6 +44,13 @@ export default function AnimalCard({ animal }: AnimalCardProps) {
                         event.currentTarget.onerror = null;
                         event.currentTarget.src = imagenRespaldo;
                     }}
+                />
+
+                <BotonFavorito
+                    key={`${usuario?.id}-${animal.id}`}
+                    animalId={animal.id}
+                    animalNombre={animal.nombre}
+                    onCambio={onCambioFavorito}
                 />
             </div>
 

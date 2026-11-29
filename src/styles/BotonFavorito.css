@@ -1,0 +1,32 @@
+.boton-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #D5DDD6;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #416B54;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+.boton-favorito:hover {
+    transform: scale(1.08);
+    background: #FDE8E8;
+    color: #C94B4B;
+}
+
+.boton-favorito-activo {
+    background: #FDE8E8;
+    color: #C94B4B;
+    border-color: #F2CACA;
+}
+
+.boton-favorito:focus-visible {
+    outline: 2px solid #416B54;
+    outline-offset: 3px;
+}

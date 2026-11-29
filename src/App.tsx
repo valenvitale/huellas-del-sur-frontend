@@ -16,6 +16,9 @@ import AnimalNuevo from "./pages/AnimalNuevo";
 import AnimalEditar from "./pages/AnimalEditar";
 import SolicitudesRefugio from "./pages/SolicitudesRefugio";
 import EncuestasRefugio from "./pages/EncuestasRefugio";
+import SolicitarAdopcion from "./pages/SolicitarAdopcion";
+import MisSolicitudes from "./pages/MisSolicitudes";
+import MisFavoritos from "./pages/MisFavoritos";
 
 function App() {
   return (
@@ -49,6 +52,9 @@ function App() {
             <Route path="/animales/:id/editar" element={<AnimalEditar />} />
             <Route path="/refugio/solicitudes" element={<SolicitudesRefugio />} />
             <Route path="/refugio/encuestas" element={<EncuestasRefugio />} />
+            <Route path="/animales/:id/solicitar-adopcion" element={<SolicitarAdopcion />} />
+            <Route path="/mis-solicitudes" element={<MisSolicitudes />} />
+            <Route path="/mis-favoritos" element={<MisFavoritos />} />
           </Routes>
         </PageContainer>
 

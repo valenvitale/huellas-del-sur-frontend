@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import Button from "../components/ui/Button";
@@ -22,7 +22,7 @@ export default function Perfil() {
         return <Navigate to="/login" replace />;
     }
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         setError("");
         setMensaje("");
@@ -140,6 +140,26 @@ export default function Perfil() {
                         </Button>
                     )}
                 </form>
+
+                {usuario.rol === "adoptante" && (
+                    <div className="perfil-gestion">
+                        <h2>Mis adopciones</h2>
+
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate("/mis-solicitudes")}
+                        >
+                            Mis solicitudes
+                        </Button>
+
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate("/mis-favoritos")}
+                        >
+                            Mis favoritos
+                        </Button>
+                    </div>
+                )}
 
                 {usuario.rol === "refugio" && (
                     <div className="perfil-gestion">
