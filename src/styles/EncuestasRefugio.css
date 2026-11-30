@@ -1,3 +1,5 @@
+/* Contenedor principal */
+
 .encuestas-refugio {
     display: flex;
     flex-direction: column;
@@ -9,6 +11,8 @@
     flex-direction: column;
     gap: 20px;
 }
+
+/* Mensajes */
 
 .encuestas-mensaje {
     background-color: #e8f5e9;
@@ -24,7 +28,19 @@
     border-radius: 8px;
 }
 
+.encuestas-informacion {
+    background-color: #e8f1e8;
+    color: #416b54;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Estado de la encuesta */
+
 .encuestas-select {
+    box-sizing: border-box;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -32,25 +48,45 @@
     cursor: pointer;
     width: 100%;
     max-width: 250px;
+    background-color: #ffffff;
+    color: #26382f;
 }
+
+/* Preguntas */
 
 .encuestas-pregunta {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 15px;
+    gap: 12px;
+    padding: 16px;
     margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid #dce5dc;
+    border-radius: 10px;
+    background-color: #f8faf7;
+}
+
+.encuestas-pregunta-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .encuestas-input {
     box-sizing: border-box;
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
+    background-color: #ffffff;
+    color: #26382f;
+}
+
+.encuestas-input:focus,
+.encuestas-select:focus {
+    outline: 2px solid #416b54;
+    outline-offset: 2px;
 }
 
 .encuestas-checkbox {
@@ -58,4 +94,81 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
+    font-size: 14px;
+}
+
+.encuestas-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #416b54;
+    cursor: pointer;
+}
+
+/* Botón eliminar pregunta */
+
+.encuestas-eliminar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    background-color: #fff1f1;
+    color: #c62828;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.encuestas-eliminar:hover {
+    background-color: #ffdddd;
+}
+
+.encuestas-eliminar:focus-visible {
+    outline: 2px solid #c62828;
+    outline-offset: 2px;
+}
+
+/* Botones de acciones */
+
+.encuestas-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.encuestas-acciones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .encuestas-refugio {
+        gap: 16px;
+    }
+
+    .encuestas-select {
+        max-width: 100%;
+    }
+
+    .encuestas-pregunta {
+        padding: 12px;
+    }
+
+    .encuestas-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .encuestas-acciones button {
+        width: 100%;
+    }
 }
