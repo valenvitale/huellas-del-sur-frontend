@@ -26,16 +26,18 @@
 
 ## 📌 Sobre el proyecto
 
-Huellas del Sur es una plataforma web que busca promover la adopción responsable de animales, conectando refugios y potenciales adoptantes de Bahía Blanca y la región.
+Huellas del Sur es una plataforma web que busca facilitar la adopción responsable de animales, conectando refugios con personas interesadas en adoptar en Bahía Blanca y la zona.
 
-El proyecto nace como Trabajo Final Integrador de la Tecnicatura Universitaria en Programación, con la intención de evolucionar hacia una plataforma de acceso público, gratuita y sin fines de lucro.
+Este proyecto nace como parte del Trabajo Final Integrador de la Tecnicatura Universitaria en Programación.
+
+Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea una plataforma pública, gratuita y sin fines de lucro.
 
 ## 👥 Integrantes
 
 **Grupo 13 — Trabajo Final Integrador 2026**
 
-- Valentina Vitale Haag
-- Alesio Fabián Cragno
+- Valentina Vitale Haag.
+- Alesio Fabián Cragno.
 
 ## 📑 Índice
 
@@ -57,64 +59,64 @@ El proyecto nace como Trabajo Final Integrador de la Tecnicatura Universitaria e
 ### Animales
 
 - Catálogo de animales en adopción.
-- Búsqueda, filtros, paginación y contador de resultados.
-- Visualización detallada de animales.
-- Registro, edición y eliminación.
-- Información sanitaria y de comportamiento.
+- Búsqueda, filtros, paginación y cantidad de resultados.
+- Consulta de la ficha de cada animal.
+- Alta, edición y eliminación de animales.
+- Información sobre su salud y comportamiento.
 - Exportación de resultados en PDF.
-- Gestión de animales favoritos.
+- Posibilidad de guardar animales como favoritos.
 
 ### Refugios
 
 - Listado, búsqueda, filtros y paginación.
-- Visualización de información individual.
-- Gestión de refugios según los permisos del usuario.
-- Gestión de animales asociados.
+- Consulta de información de cada refugio.
+- Administración de refugios según el rol del usuario.
+- Gestión de los animales de cada refugio.
 
 ### Adopciones y encuestas
 
 - Envío de solicitudes de adopción.
-- Seguimiento del estado de las solicitudes.
+- Consulta del estado de las solicitudes.
 - Gestión de solicitudes por parte de los refugios.
-- Formularios de adopción configurables.
-- Validación de respuestas obligatorias.
+- Formularios de adopción personalizados.
+- Validación de preguntas obligatorias.
 
 ### Usuarios y navegación
 
-- Inicio de sesión y registro simulados.
-- Recuperación de contraseña simulada.
-- Visualización y edición de perfiles.
+- Inicio y cierre de sesión simulados.
+- Registro y recuperación de contraseña simulados.
+- Consulta y edición del perfil.
 - Paneles de gestión según el rol.
-- Rutas protegidas y navegación diferenciada.
-- Diseño responsive.
-- Gestión de errores y página 404.
+- Rutas protegidas.
+- Diseño adaptable a distintos tamaños de pantalla.
+- Manejo de errores y página 404.
 
 ## Roles de usuario
 
-| Rol | Responsabilidades |
+| Rol | ¿Qué puede hacer? |
 | --- | --- |
 | Visitante | Consultar animales y refugios sin iniciar sesión. |
-| Adoptante | Guardar favoritos, solicitar adopciones y consultar su estado. |
-| Refugio | Gestionar animales, solicitudes y encuestas de adopción. |
-| Administrador | Supervisar y gestionar la información general de la plataforma. |
+| Adoptante | Guardar favoritos, solicitar adopciones y consultar sus solicitudes. |
+| Refugio | Administrar animales, solicitudes y encuestas. |
+| Administrador | Administrar usuarios, refugios y animales. |
 
-Los permisos y la autenticación son simulados durante esta etapa del proyecto.
+En esta primera versión, el inicio de sesión y los permisos de los usuarios son simulados.
 
 ## Tecnologías
 
-| Tecnología | Utilización |
+| Tecnología | ¿Para qué la utilizamos? |
 | --- | --- |
-| React | Desarrollo de interfaces. |
-| TypeScript | Tipado estático. |
-| Vite | Desarrollo y compilación. |
-| React Router | Navegación y protección de rutas. |
-| CSS | Diseño e identidad visual. |
-| Lucide React | Iconografía. |
-| jsPDF y AutoTable | Generación de documentos PDF. |
-| Vitest | Ejecución de pruebas automatizadas. |
-| React Testing Library | Pruebas de componentes e interacciones. |
-| ESLint | Análisis estático del código. |
-| Vercel | Despliegue del frontend. |
+| React | Crear las interfaces de la aplicación. |
+| TypeScript | Trabajar con tipos y detectar errores en el código. |
+| Vite | Ejecutar y compilar el proyecto. |
+| React Router | Manejar la navegación y las rutas. |
+| CSS | Dar estilo a las pantallas. |
+| Lucide React | Incorporar iconos. |
+| jsPDF y AutoTable | Generar archivos PDF. |
+| Vitest | Ejecutar pruebas automatizadas. |
+| React Testing Library | Probar componentes y sus comportamientos. |
+| ESLint | Detectar problemas en el código. |
+| Vercel | Desplegar el frontend. |
 
 El frontend se comunica con una API REST desarrollada con Node.js, Express y TypeScript.
 
@@ -137,18 +139,18 @@ cd huellas-del-sur-frontend
 ### 2. Instalar las dependencias
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Configurar las variables de entorno
 
-Crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`.
+Crear un archivo `.env` en la raíz del proyecto utilizando como ejemplo el archivo `.env.example`.
 
 ```env
 VITE_API_URL=http://localhost:3000/api/v1
 ```
 
-El archivo `.env` no debe incluirse en el control de versiones.
+El archivo `.env` no debe subirse a GitHub.
 
 ### 4. Ejecutar el proyecto
 
@@ -156,11 +158,11 @@ El archivo `.env` no debe incluirse en el control de versiones.
 npm run dev
 ```
 
-La aplicación estará disponible, por defecto, en:
+La aplicación estará disponible en:
 
 http://localhost:5173
 
-Para utilizar las funcionalidades que dependen de la API, el backend deberá encontrarse en ejecución.
+Para que funcionen las operaciones que utilizan la API, el backend también deberá estar en ejecución.
 
 ## Usuarios de prueba
 
@@ -170,26 +172,28 @@ Para utilizar las funcionalidades que dependen de la API, el backend deberá enc
 | Refugio | refugio@huellas.com | Demo1234 |
 | Administrador | admin@huellas.com | Demo1234 |
 
-Estas credenciales son simuladas y se utilizan exclusivamente con fines académicos y de demostración.
+Estas cuentas son de prueba y fueron creadas para poder recorrer las distintas funcionalidades del prototipo.
 
 ## Comandos disponibles
 
 | Comando | Descripción |
 | --- | --- |
 | `npm install` | Instala las dependencias. |
-| `npm run dev` | Inicia el servidor de desarrollo. |
-| `npm run build` | Verifica el tipado y genera la compilación de producción. |
-| `npm run preview` | Visualiza la compilación de producción. |
-| `npm run lint` | Ejecuta el análisis estático. |
+| `npm ci` | Instala las dependencias respetando el archivo de versiones. |
+| `npm run dev` | Inicia el proyecto en modo desarrollo. |
+| `npm run build` | Compila el proyecto para producción. |
+| `npm run preview` | Permite visualizar el proyecto compilado. |
+| `npm run lint` | Revisa el código con ESLint. |
 | `npm run test` | Ejecuta las pruebas automatizadas. |
-| `npm run test:watch` | Ejecuta las pruebas en modo observación. |
+| `npm run test:watch` | Ejecuta las pruebas al detectar cambios. |
 
-Las pruebas automatizadas contemplan componentes reutilizables, navegación, permisos, rutas protegidas y funcionalidades del catálogo de animales.
+Realizamos pruebas sobre componentes, navegación, permisos, rutas protegidas y funcionalidades del catálogo de animales.
 
 ## Estructura del proyecto
 
 ```text
 huellas-del-sur-frontend/
+├── dist /             # Generada al compilar
 ├── docs/
 ├── public/
 ├── src/
@@ -214,26 +218,28 @@ huellas-del-sur-frontend/
 └── README.md
 ```
 
-La estructura actual del proyecto corresponde al Prototipo V1 y busca separar las responsabilidades de los componentes, las vistas, los servicios, los modelos, los estilos y la gestión del estado compartido.
+Organizamos el proyecto en distintas carpetas para separar los componentes, las pantallas, los servicios, los tipos y los estilos.
 
-**Esta estructura no representa la arquitectura definitiva de Huellas del Sur.** A medida que avancemos hacia el lanzamiento público de la plataforma, será revisada y refactorizada para mejorar la modularidad, escalabilidad, mantenibilidad, seguridad y reutilización del código.
+**Esta estructura corresponde al Prototipo V1 y no será la definitiva.**
 
-Durante esta evolución, contemplaremos la aplicación de principios SOLID, buenas prácticas de desarrollo y patrones de diseño adecuados a las necesidades reales del sistema.
+A medida que avancemos con el proyecto, vamos a reorganizar y mejorar el código para que sea más fácil de entender, mantener y ampliar.
+
+También buscamos aplicar principios SOLID, patrones de diseño y buenas prácticas de programación cuando sea necesario.
 
 ## Control de versiones
 
-Utilizamos Git y GitHub para el desarrollo colaborativo y Jira para la planificación, asignación y seguimiento de tareas.
+Utilizamos Git y GitHub para trabajar en equipo y Jira para organizar y hacer un seguimiento de las tareas.
 
-Nuestra estrategia de ramas contempla:
+Trabajamos con las siguientes ramas:
 
-- `main`: versión estable.
-- `dev`: integración de funcionalidades.
-- Ramas individuales por tarea: seguimiento del trabajo de cada integrante.
-- `feature/*`: desarrollo de funcionalidades.
+- `main`: versión estable del proyecto.
+- `dev`: rama donde integramos los cambios.
+- Ramas individuales por tarea: permiten identificar el trabajo de cada integrante.
+- `feature/*`: nuevas funcionalidades.
 - `fix/*`: corrección de errores.
-- `docs/*`: documentación del proyecto.
+- `docs/*`: cambios en la documentación.
 
-Los commits y Pull Requests permiten mantener la trazabilidad de los cambios realizados durante el desarrollo.
+Mediante los commits y Pull Requests podemos llevar un registro de los cambios realizados por cada integrante.
 
 ## Despliegue
 
@@ -242,7 +248,7 @@ Los commits y Pull Requests permiten mantener la trazabilidad de los cambios rea
 | Frontend | Vercel | Pendiente de despliegue |
 | Backend | Render | Pendiente de verificación |
 
-Para el despliegue del frontend, se debe configurar la variable `VITE_API_URL` en Vercel con la URL correspondiente a la API desplegada.
+Para conectar el frontend con el backend desplegado, debemos configurar la variable `VITE_API_URL` en Vercel con la dirección de nuestra API.
 
 ### Repositorios y tablero
 
@@ -252,41 +258,51 @@ Para el despliegue del frontend, se debe configurar la variable `VITE_API_URL` e
 
 ## Limitaciones del prototipo
 
-La versión actual corresponde a un prototipo funcional y navegable.
+La versión actual es un prototipo que permite recorrer y probar las principales funcionalidades del proyecto.
 
-- Utiliza datos simulados.
-- No cuenta con una base de datos persistente.
-- La autenticación y autorización son simuladas.
-- Algunas funcionalidades utilizan almacenamiento local del navegador.
-- No realiza envíos reales de correos electrónicos.
-- Los datos del backend pueden restablecerse al reiniciar el servicio.
+Por el momento:
 
-El prototipo no está destinado al tratamiento de información personal real.
+- Trabajamos con datos simulados (mocks).
+- No contamos con una base de datos real.
+- El inicio de sesión y los permisos son simulados.
+- Algunas funcionalidades guardan información en el almacenamiento local del navegador (LocalStorage).
+- No enviamos correos electrónicos reales.
+- Los datos del backend pueden perderse cuando se reinicia el servidor.
+
+Esta versión fue desarrollada con fines académicos y no debe utilizarse con datos personales reales.
 
 ## Documentación
 
 | Documento | Descripción |
 | --- | --- |
-| [Alcance del prototipo](docs/alcance-prototipo.md) | Funcionalidades y requerimientos de la primera entrega. |
-| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Arquitectura, criterios de diseño y seguridad. |
-| [Alcance final](docs/alcance-final.md) | Funcionalidades previstas para el lanzamiento público. |
+| [Alcance del prototipo](docs/alcance-prototipo.md) | Funcionalidades de la primera entrega. |
+| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Decisiones técnicas y mejoras que queremos realizar. |
+| [Alcance final](docs/alcance-final.md) | Funcionalidades previstas para la versión final. |
 
-El modelo entidad-relación y los contratos de la API se encuentran documentados en el repositorio backend.
+El diagrama entidad-relación y los contratos de la API se encuentran en el repositorio backend.
 
 ## Evolución del proyecto
 
-Nuestro objetivo es continuar desarrollando Huellas del Sur después de la entrega académica, incorporando:
+Nuestra intención es continuar desarrollando Huellas del Sur después de la entrega académica y convertirlo en una plataforma que pueda ser utilizada por refugios y adoptantes reales.
 
-- Base de datos PostgreSQL mediante Supabase.
-- Autenticación y autorización reales.
-- Almacenamiento de fotografías.
-- Protección de datos personales y ciberseguridad.
-- Mejoras de arquitectura, accesibilidad y rendimiento.
-- Incorporación progresiva de refugios de Bahía Blanca y la región.
-- Lanzamiento público de la plataforma.
+Para la versión final tenemos previsto:
+
+- Incorporar PostgreSQL mediante Supabase.
+- Utilizar Sequelize para trabajar con la base de datos.
+- Implementar autenticación real mediante Supabase Auth.
+- Guardar fotografías mediante Supabase Storage.
+- Mantener el frontend en Vercel y el backend en Render.
+- Mejorar la organización del código.
+- Incorporar nuevas funcionalidades.
+- Mejorar la seguridad y proteger los datos personales.
+- Ampliar las pruebas automatizadas.
+- Mejorar la accesibilidad y el rendimiento.
+- Incorporar refugios de Bahía Blanca y la zona.
+- Realizar un lanzamiento público.
+
+Queremos que Huellas del Sur sea un proyecto gratuito y desarrollado ad honorem, que ayude a los refugios y facilite la adopción responsable de animales.
 
 ---
 
 **Huellas del Sur — Grupo 13**
-
 Conectamos huellas con hogares. 🐾

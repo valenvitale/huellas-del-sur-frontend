@@ -6,104 +6,79 @@
 
 ## 1. Objetivo
 
-Desarrollar un prototipo web navegable de Huellas del Sur, una plataforma que conecta refugios de animales de Bahía Blanca con personas interesadas en adoptar mascotas.
+Desarrollar un prototipo web funcional y navegable de Huellas del Sur, una plataforma que conecta refugios de animales de Bahía Blanca y la región con personas interesadas en adoptar mascotas, promoviendo la adopción responsable.
 
-El prototipo permitirá demostrar los principales recorridos de los usuarios y la comunicación entre frontend y backend mediante respuestas simuladas (mocks), sin utilizar una base de datos persistente.
+El Prototipo V1 permite demostrar los principales recorridos de los usuarios, la gestión de las entidades y la comunicación entre frontend y backend mediante una API REST con datos simulados, sin utilizar una base de datos persistente.
+
+Esta versión constituye una primera etapa del proyecto, cuya finalidad a largo plazo es convertirse en una plataforma de acceso público, gratuita y sin fines de lucro.
 
 ## 2. Perfiles de usuario
 
-- **Adoptante:** podrá explorar animales, consultar sus fichas, iniciar solicitudes de adopción y visualizar su seguimiento de forma simulada.
-- **Refugio:** podrá consultar y administrar animales, visualizar solicitudes recibidas y gestionar cuestionarios simulados.
-- **Administrador:** podrá acceder a pantallas de administración, consultar información general y visualizar estadísticas simuladas.
+- **Visitante:** puede explorar animales y refugios sin necesidad de registrarse.
+- **Adoptante:** puede consultar animales, guardar favoritos, enviar solicitudes de adopción, responder encuestas y realizar el seguimiento de sus solicitudes.
+- **Refugio:** puede administrar sus animales, consultar solicitudes recibidas, modificar sus estados y gestionar encuestas de adopción.
+- **Administrador:** puede acceder a paneles administrativos y gestionar información general de la plataforma.
+
+La autenticación y los permisos asociados a cada rol son simulados en esta versión.
 
 ## 3. Entidades principales
 
-- Usuario
-- Refugio
-- Animal
-- Solicitud de adopción
-- Encuesta
-- Pregunta
-- Respuesta
+- Usuario.
+- Refugio.
+- Animal.
+- Solicitud de adopción.
+- Encuesta.
+- Pregunta.
+- Respuesta.
+- Favorito.
+
+Estas entidades representan los principales conceptos del dominio. El modelo entidad-relación propuesto para la versión definitiva contempla entidades adicionales y relaciones necesarias para una futura implementación con PostgreSQL.
 
 ## 4. Distribución del trabajo individual
 
-**Valentina — Entidad Animal**
+### Valentina Vitale Haag — Entidad Animal
 
 - API REST mock de animales.
-- Listado con filtros, búsqueda, paginación y ordenamiento.
+- Listado con filtros, búsqueda, paginación, contador de resultados y ordenamiento.
 - Consulta de animales por ID.
-- Operaciones POST, PUT/PATCH y DELETE simuladas.
+- Operaciones de alta, modificación y eliminación.
 - Catálogo frontend y ficha individual.
 - Formularios de alta y edición.
-- Exportación PDF o XLSX.
+- Exportación de resultados en PDF.
 
-**Alesio — Entidad Refugio**
+### Alesio Fabián Cragno — Entidad Refugio
 
 - API REST mock de refugios.
-- Listado con filtros, búsqueda, paginación y ordenamiento.
+- Listado con filtros, búsqueda, paginación, contador de resultados y ordenamiento.
 - Consulta de refugios por ID.
-- Operaciones POST, PUT/PATCH y DELETE simuladas.
+- Operaciones de alta, modificación y eliminación.
 - Listado frontend y detalle del refugio.
 - Formularios de alta y edición.
-- Exportación PDF o XLSX.
+- Exportación de resultados en PDF o XLSX, según el alcance establecido.
+
+Además de las entidades individuales, ambos integrantes participan en el desarrollo de funcionalidades transversales, integración, documentación y preparación de la entrega.
 
 ## 5. Pantallas del prototipo
 
+### Acceso público
+
 - Inicio (Home).
-- Login.
+- Inicio de sesión.
 - Registro.
 - Recuperación de contraseña.
-- Perfil de usuario.
 - Catálogo de animales.
 - Detalle de animal.
-- Administración de animales.
 - Listado de refugios.
-- Detalle y administración de refugios.
+- Detalle de refugio.
+- Página de error 404.
+
+### Usuarios autenticados
+
+- Perfil de usuario.
+- Dashboard según el rol.
+
+### Adoptante
+
+- Mis favoritos.
 - Solicitud de adopción.
-- Mis solicitudes.
-- Gestión de solicitudes del refugio.
-- Encuestas.
-- Dashboard y administración.
-
-## 6. Funcionalidades simuladas
-
-- Inicio y cierre de sesión.
-- Registro y recuperación de contraseña.
-- Creación, modificación y eliminación de registros.
-- Envío y seguimiento de solicitudes.
-- Respuestas a encuestas.
-- Cambios de estado de adopción.
-- Estadísticas y paneles administrativos.
-
-Los datos se obtendrán de mocks con estructuras compatibles con una futura API conectada a base de datos.
-
-## 7. Tecnologías previstas
-
-**Frontend:** React, Vite y TypeScript.
-
-**Backend:** Node.js, Express y TypeScript.
-
-**Control de versiones:** Git y GitHub.
-
-**Gestión:** Jira Cloud.
-
-**Despliegue:** Vercel para frontend y Render para backend.
-
-**Persistencia:** No se implementará una base de datos persistente en esta versión.
-
-## 8. Entregables
-
-- Repositorio frontend.
-- Repositorio backend.
-- Frontend público y navegable.
-- API backend pública.
-- README de ambos repositorios.
-- Colección Postman exportada.
-- Diagrama entidad-relación.
-- Tablero Jira actualizado.
-- Plantilla oficial de entrega completa.
-
-## 9. Criterios de finalización
-
-El alcance se considerará definido cuando ambos integrantes hayan acordado las entidades individuales, las pantallas, las operaciones mock y los entregables necesarios para la presentación del prototipo.
+- Form
