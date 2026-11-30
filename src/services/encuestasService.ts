@@ -31,6 +31,39 @@ export function obtenerEncuestaActiva(
     );
 }
 
+export function crearEncuesta(
+    refugioId: string
+): Encuesta {
+    const encuestas = obtenerEncuestas();
+
+    if (!refugioId) {
+        throw new Error("No hay un refugio asociado.");
+    }
+
+    const existe = encuestas.some(
+        (encuesta) => encuesta.refugioId === refugioId
+    );
+
+    if (existe) {
+        throw new Error("El refugio ya tiene una encuesta.");
+    }
+
+    const nuevaEncuesta: Encuesta = {
+        id: crypto.randomUUID(),
+        refugioId,
+        nombre: "Encuesta de adopción",
+        estado: "inactiva",
+        preguntas: []
+    };
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify([...encuestas, nuevaEncuesta])
+    );
+
+    return nuevaEncuesta;
+}
+
 export function actualizarEncuesta(
     encuestaActualizada: Encuesta
 ): Encuesta[] {
@@ -47,6 +80,15 @@ export function actualizarEncuesta(
     }
 
     if (
+        encuestaActualizada.estado === "activa" &&
+        encuestaActualizada.preguntas.length === 0
+    ) {
+        throw new Error(
+            "La encuesta debe tener al menos una pregunta para activarse."
+        );
+    }
+
+    if (
         encuestaActualizada.preguntas.some(
             (pregunta) => pregunta.contenido.trim() === ""
         )
@@ -55,7 +97,8 @@ export function actualizarEncuesta(
     }
 
     const actualizadas = encuestas.map((encuesta) =>
-        encuesta.id === encuestaActualizada.id
+        encuesta.id === encuestaActualizada.id &&
+        encuesta.refugioId === encuestaActualizada.refugioId
             ? encuestaActualizada
             : encuesta
     );

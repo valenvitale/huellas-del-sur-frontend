@@ -53,4 +53,28 @@ export const usuariosMock: UsuarioDemo[] = [
         rol: "refugio",
         refugioId: "4",
     },
+    {
+    id: "7",
+    nombre: "Adoptante Demo 2",
+    telefono: "2910000007",
+    email: "adoptante2@huellas.com",
+    password: "Demo1234",
+    rol: "adoptante",
+    },
+    {
+        id: "8",
+        nombre: "Adoptante Demo 3",
+        telefono: "2910000008",
+        email: "adoptante3@huellas.com",
+        password: "Demo1234",
+        rol: "adoptante",
+    },
+    {
+        id: "9",
+        nombre: "Adoptante Demo 4",
+        telefono: "2910000009",
+        email: "adoptante4@huellas.com",
+        password: "Demo1234",
+        rol: "adoptante",
+    },
 ];

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import type { RefugioInput } from "../../types/Refugio";
 import {
     obtenerRefugioPorId,
@@ -11,6 +11,7 @@ import Input from "../ui/Input";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 import "../../styles/Refugios.css";
+import { useAuth } from "../../hooks/useAuth";
 
 const refugioInicial: RefugioInput = {
     nombre: "",
@@ -25,6 +26,18 @@ const refugioInicial: RefugioInput = {
 export default function FormularioRefugio() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { usuario } = useAuth();
+
+    const esAdministrador = usuario?.rol === "administrador";
+    const esRefugio = usuario?.rol === "refugio";
+
+    const puedeGestionar =
+        esAdministrador ||
+        (
+            esRefugio &&
+            Boolean(usuario?.refugioId) &&
+            usuario?.refugioId === id
+        );
 
     const [refugio, setRefugio] = useState<RefugioInput>({
         ...refugioInicial
@@ -37,6 +50,8 @@ export default function FormularioRefugio() {
 
     // Cargar los datos del refugio si estamos editando
     useEffect(() => {
+        if (!puedeGestionar) return;
+
         let activo = true;
 
         async function cargarRefugio() {
@@ -87,7 +102,7 @@ export default function FormularioRefugio() {
         return () => {
             activo = false;
         };
-    }, [id]);
+    }, [id, puedeGestionar]);
 
     // Actualizar los campos del formulario
     function handleChange<K extends keyof RefugioInput>(
@@ -147,6 +162,11 @@ export default function FormularioRefugio() {
     async function handleGuardar(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
+        if (!puedeGestionar) {
+            setError("No tenés permisos para gestionar este refugio.");
+            return;
+        }
+
         if (guardando || cargando || errorCarga) return;
 
         setError("");
@@ -196,6 +216,15 @@ export default function FormularioRefugio() {
         } else {
             navigate("/refugios");
         }
+    }
+    
+    // Validar permisos de acceso
+    if (!usuario) {
+        return <Navigate to="/login" replace />;
+    }
+
+    if (!puedeGestionar) {
+        return <Navigate to="/refugios" replace />;
     }
 
     // Estado de carga

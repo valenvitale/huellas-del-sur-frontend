@@ -5,6 +5,7 @@ import { obtenerRefugioPorId, eliminarRefugio } from "../services/refugiosServic
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import "../styles/Refugios.css";
+import { useAuth } from "../hooks/useAuth";
 
 export default function RefugioDetalle() {
     const [refugio, setRefugio] = useState<Refugio | null>(null);
@@ -14,6 +15,18 @@ export default function RefugioDetalle() {
 
     const { id } = useParams();
     const navigate = useNavigate();
+    const { usuario } = useAuth();
+
+    const puedeEditar =
+        usuario?.rol === "administrador" ||
+        (
+            usuario?.rol === "refugio" &&
+            Boolean(usuario.refugioId) &&
+            usuario.refugioId === refugio?.id
+        );
+
+    const puedeEliminar =
+        usuario?.rol === "administrador";
 
     useEffect(() => {
         let activo = true;
@@ -57,7 +70,10 @@ export default function RefugioDetalle() {
     }, [id]);
 
     async function handleEliminar() {
-        if (!id) return;
+        if (!id || !puedeEliminar) {
+            window.alert("No tenés permisos para eliminar este refugio.");
+            return;
+        }
 
         const confirmado = window.confirm(
             "¿Estás seguro de que deseas eliminar este refugio?"
@@ -116,21 +132,25 @@ export default function RefugioDetalle() {
                         Volver
                     </Button>
 
-                    <Button
-                        variant="primary"
-                        onClick={() => navigate(`/refugios/${refugio.id}/editar`)}
-                        disabled={eliminando}
-                    >
-                        Editar
-                    </Button>
+                    {puedeEditar && (
+                        <Button
+                            variant="primary"
+                            onClick={() => navigate(`/refugios/${refugio.id}/editar`)}
+                            disabled={eliminando}
+                        >
+                            Editar
+                        </Button>
+                    )}
 
-                    <Button
-                        variant="danger"
-                        onClick={handleEliminar}
-                        disabled={eliminando}
-                    >
-                        {eliminando ? "Eliminando..." : "Eliminar"}
-                    </Button>
+                    {puedeEliminar && (
+                        <Button
+                            variant="danger"
+                            onClick={handleEliminar}
+                            disabled={eliminando}
+                        >
+                            {eliminando ? "Eliminando..." : "Eliminar"}
+                        </Button>
+                    )}
                 </div>
             </Card>
         </section>
