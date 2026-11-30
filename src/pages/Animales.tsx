@@ -35,6 +35,8 @@ export default function Animales() {
     const puedeRegistrar =
         usuario?.rol === "administrador" ||
         (usuario?.rol === "refugio" && Boolean(usuario.refugioId));
+    const puedeExportar =
+        puedeRegistrar || usuario?.rol === "adoptante";
     const [animales, setAnimales] = useState<AnimalCatalogo[]>([]);
     const [filtros, setFiltros] = useState<FiltrosAnimales>(() => ({
         ...filtrosIniciales,
@@ -289,37 +291,37 @@ export default function Animales() {
             </header>
 
             <div className="animales-acciones">
-            {puedeRegistrar && (
-                    <>
-                        <button
-                            type="button"
-                            className="btn btn-primary"
-                            disabled={
-                                cargando ||
-                                Boolean(error) ||
-                                total === 0 ||
-                                exportando
-                            }
-                            onClick={handleExportarPDF}
-                        >
-                            <Download size={18} />
+                {puedeExportar && (
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={
+                            cargando ||
+                            Boolean(error) ||
+                            total === 0 ||
+                            exportando
+                        }
+                        onClick={handleExportarPDF}
+                    >
+                        <Download size={18} />
 
-                            {exportando
-                                ? "Generando PDF..."
-                                : "Exportar PDF"}
-                        </button>
+                        {exportando
+                            ? "Generando PDF..."
+                            : "Exportar PDF"}
+                    </button>
+                )}
 
-                        <Link
-                            to="/animales/nuevo"
-                            className="btn btn-primary"
-                        >
-                            <CirclePlus size={18} />
-                            Registrar animal
-                        </Link>
-                    </>
+                {puedeRegistrar && (
+                    <Link
+                        to="/animales/nuevo"
+                        className="btn btn-primary"
+                    >
+                        <CirclePlus size={18} />
+                        Registrar animal
+                    </Link>
                 )}
             </div>
-
+            
             {errorExportacion && (
                 <p className="formulario-animal-error" role="alert">
                     {errorExportacion}
