@@ -88,10 +88,11 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 - Consulta de las respuestas del cuestionario.
 - Actualización del estado de las solicitudes.
 - Validación para evitar solicitudes activas duplicadas para un mismo animal.
-- Formularios de adopción personalizados según el refugio.
-- Edición de las preguntas de las encuestas existentes.
+- Creación de encuestas personalizadas por refugio.
+- Incorporación, edición y eliminación de preguntas.
 - Configuración de preguntas obligatorias y opcionales.
 - Activación y desactivación de encuestas.
+- Envío de solicitudes sin cuestionario cuando el refugio no tiene una encuesta activa.
 - Validación de preguntas obligatorias.
 - Persistencia de solicitudes y encuestas mediante localStorage.
 
@@ -113,7 +114,7 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 | Rol | ¿Qué puede hacer? |
 | --- | --- |
 | Visitante | Consultar animales y refugios sin iniciar sesión. |
-| Adoptante | Guardar favoritos, solicitar adopciones y consultar sus solicitudes. |
+| Adoptante | Guardar favoritos, solicitar adopciones, consultar sus solicitudes y exportar el catálogo de animales en PDF. |
 | Refugio | Administrar sus propios animales, editar la información de su refugio, gestionar solicitudes y encuestas, y exportar reportes PDF según sus permisos. |
 | Administrador | Administrar usuarios, refugios y animales, y exportar reportes PDF. |
 
@@ -131,7 +132,8 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 | Registrar refugios | No | No | No | Sí |
 | Editar refugios | No | No | Solo el propio | Sí |
 | Eliminar refugios | No | No | No | Sí |
-| Exportar reportes PDF | No | No | Sí | Sí |
+| Exportar catálogo de animales en PDF | No | Sí | Sí | Sí |
+| Exportar listado de refugios en PDF | No | No | Sí | Sí |
 | Gestionar solicitudes recibidas | No | No | Sí, propias | No |
 | Gestionar encuestas | No | No | Sí, propias | No |
 | Administrar usuarios | No | No | No | Sí |
@@ -207,17 +209,27 @@ Para que funcionen las operaciones que utilizan la API, el backend también debe
 
 ## Usuarios de prueba
 
-| Rol | Correo electrónico | Contraseña |
-| --- | --- | --- |
-| Adoptante | adoptante@huellas.com | Demo1234 |
-| Refugio | refugio@huellas.com | Demo1234 |
-| Administrador | admin@huellas.com | Demo1234 |
+| Rol | Usuario o refugio | Correo electrónico | Contraseña |
+| --- | --- | --- | --- |
+| Adoptante | Adoptante Demo | adoptante@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 2 | adoptante2@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 3 | adoptante3@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 4 | adoptante4@huellas.com | Demo1234 |
+| Refugio | Refugio Patitas Felices | refugio@huellas.com | Demo1234 |
+| Refugio | Huellitas del Sur | refugio2@huellas.com | Demo1234 |
+| Refugio | Refugio Esperanza Animal | refugio3@huellas.com | Demo1234 |
+| Refugio | Amigos de Cuatro Patas | refugio4@huellas.com | Demo1234 |
+| Administrador | Administrador Demo | admin@huellas.com | Demo1234 |
 
-Estas cuentas son de prueba y fueron creadas para poder recorrer las distintas funcionalidades del prototipo.
+Estas cuentas fueron creadas para recorrer y probar las distintas funcionalidades del prototipo.
 
-El usuario de prueba con rol Refugio tiene una institución asociada, lo que permite comprobar las funcionalidades de gestión y los permisos correspondientes.
+Cada usuario con rol Refugio tiene una institución asociada y puede gestionar sus propios animales, solicitudes y encuestas.
 
 La sesión se mantiene al recargar la página mediante sessionStorage y se elimina al cerrar sesión.
+
+Los favoritos, las solicitudes y las encuestas se guardan en el navegador mediante localStorage. Estos datos no se comparten entre diferentes dispositivos o navegadores.
+
+Para probar el proceso completo de adopción, recomendamos utilizar el mismo navegador e iniciar sesión primero como adoptante y luego como el refugio correspondiente.
 
 ## Comandos disponibles
 
@@ -343,12 +355,18 @@ Antes de integrar los cambios, verificamos el funcionamiento de las funcionalida
 
 ## Despliegue
 
+El Prototipo V1 se encuentra desplegado y disponible para su evaluación.
+
 | Componente | Plataforma | URL |
 | --- | --- | --- |
-| Frontend | Vercel | Pendiente de confirmar URL |
-| Backend | Render | Pendiente de confirmar URL |
+| Frontend | Vercel | [Acceder a Huellas del Sur](https://huellas-del-sur-frontend.vercel.app) |
+| Backend | Render | [API de Huellas del Sur](https://huellas-del-sur-backend.onrender.com/api/v1/animales) |
 
-Para conectar el frontend con el backend desplegado, debemos configurar la variable `VITE_API_URL` en Vercel con la dirección de nuestra API.
+El frontend se comunica con el backend mediante la variable de entorno VITE_API_URL, configurada en Vercel.
+
+Los despliegues se actualizan automáticamente al integrar cambios en la rama main.
+
+El backend utiliza el plan gratuito de Render, por lo que puede entrar en reposo después de un período de inactividad. La primera consulta puede demorar mientras el servidor vuelve a iniciarse.
 
 ### Repositorios y tablero
 
@@ -369,7 +387,8 @@ Por el momento:
 - La sesión del usuario se conserva mediante sessionStorage durante la navegación y recarga de la página.
 - Los usuarios registrados de forma simulada no se conservan en el servicio de usuarios al recargar la aplicación.
 - Algunas operaciones sobre usuarios recién registrados pueden verse afectadas después de una recarga.
-- Las solicitudes de adopción y encuestas se almacenan mediante localStorage.
+- Los favoritos, las solicitudes de adopción y las encuestas se almacenan mediante localStorage.
+- Los cambios realizados sobre animales y refugios se comparten entre los usuarios mientras el backend permanece en ejecución.
 - Los datos almacenados en el navegador no se comparten entre distintos navegadores o dispositivos.
 - No enviamos correos electrónicos reales.
 - Los datos del backend pueden perderse cuando se reinicia el servidor.
