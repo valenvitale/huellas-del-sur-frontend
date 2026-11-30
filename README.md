@@ -21,6 +21,7 @@
   <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
   <img src="https://img.shields.io/badge/Express-5-404040?style=flat-square&logo=express&logoColor=white"/>
   <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white"/>
 
 </div>
 
@@ -47,6 +48,7 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 - [Instalación y ejecución](#instalación-y-ejecución)
 - [Usuarios de prueba](#usuarios-de-prueba)
 - [Comandos disponibles](#comandos-disponibles)
+- [Pruebas y calidad del código](#pruebas-y-calidad-del-código)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Control de versiones](#control-de-versiones)
 - [Despliegue](#despliegue)
@@ -61,16 +63,19 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 - Catálogo de animales en adopción.
 - Búsqueda, filtros, paginación y cantidad de resultados.
 - Consulta de la ficha de cada animal.
-- Alta, edición y eliminación de animales.
+- Alta, edición y eliminación de animales según el rol y los permisos del usuario.
+- Gestión de animales según el refugio al que pertenecen.
 - Información sobre su salud y comportamiento.
-- Exportación de resultados en PDF.
+- Exportación de resultados en PDF según los permisos del usuario.
 - Posibilidad de guardar animales como favoritos.
 
 ### Refugios
 
-- Listado, búsqueda, filtros y paginación.
+- Listado, búsqueda, filtros, paginación y cantidad de resultados.
 - Consulta de información de cada refugio.
-- Administración de refugios según el rol del usuario.
+- Alta y eliminación de refugios por parte del administrador.
+- Edición de refugios según el rol y la pertenencia del usuario.
+- Exportación de resultados en PDF según los permisos del usuario.
 - Gestión de los animales de cada refugio.
 
 ### Adopciones y encuestas
@@ -78,16 +83,29 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 - Envío de solicitudes de adopción.
 - Consulta del estado de las solicitudes.
 - Gestión de solicitudes por parte de los refugios.
-- Formularios de adopción personalizados.
+- Filtrado de solicitudes según el refugio asociado.
+- Visualización de los datos del adoptante, animal y refugio responsable.
+- Consulta de las respuestas del cuestionario.
+- Actualización del estado de las solicitudes.
+- Validación para evitar solicitudes activas duplicadas para un mismo animal.
+- Creación de encuestas personalizadas por refugio.
+- Incorporación, edición y eliminación de preguntas.
+- Configuración de preguntas obligatorias y opcionales.
+- Activación y desactivación de encuestas.
+- Envío de solicitudes sin cuestionario cuando el refugio no tiene una encuesta activa.
 - Validación de preguntas obligatorias.
+- Persistencia de solicitudes y encuestas mediante localStorage.
 
 ### Usuarios y navegación
 
 - Inicio y cierre de sesión simulados.
 - Registro y recuperación de contraseña simulados.
+- Asignación automática del rol Adoptante a los nuevos usuarios.
+- Persistencia de sesión mediante sessionStorage.
 - Consulta y edición del perfil.
 - Paneles de gestión según el rol.
 - Rutas protegidas.
+- Control de acceso según el rol y la pertenencia del usuario.
 - Diseño adaptable a distintos tamaños de pantalla.
 - Manejo de errores y página 404.
 
@@ -96,11 +114,33 @@ Nuestra idea es seguir desarrollándolo después de la entrega y lograr que sea 
 | Rol | ¿Qué puede hacer? |
 | --- | --- |
 | Visitante | Consultar animales y refugios sin iniciar sesión. |
-| Adoptante | Guardar favoritos, solicitar adopciones y consultar sus solicitudes. |
-| Refugio | Administrar animales, solicitudes y encuestas. |
-| Administrador | Administrar usuarios, refugios y animales. |
+| Adoptante | Guardar favoritos, solicitar adopciones, consultar sus solicitudes y exportar el catálogo de animales en PDF. |
+| Refugio | Administrar sus propios animales, editar la información de su refugio, gestionar solicitudes y encuestas, y exportar reportes PDF según sus permisos. |
+| Administrador | Administrar usuarios, refugios y animales, y exportar reportes PDF. |
 
-En esta primera versión, el inicio de sesión y los permisos de los usuarios son simulados.
+### Permisos de gestión
+
+| Funcionalidad | Visitante | Adoptante | Refugio | Administrador |
+| --- | :---: | :---: | :---: | :---: |
+| Consultar animales y refugios | Sí | Sí | Sí | Sí |
+| Guardar animales como favoritos | No | Sí | No | No |
+| Solicitar adopciones | No | Sí | No | No |
+| Consultar sus solicitudes de adopción | No | Sí | No | No |
+| Registrar animales | No | No | Sí, propios | Sí |
+| Editar animales | No | No | Sí, propios | Sí |
+| Eliminar animales | No | No | Sí, propios | Sí |
+| Registrar refugios | No | No | No | Sí |
+| Editar refugios | No | No | Solo el propio | Sí |
+| Eliminar refugios | No | No | No | Sí |
+| Exportar catálogo de animales en PDF | No | Sí | Sí | Sí |
+| Exportar listado de refugios en PDF | No | No | Sí | Sí |
+| Gestionar solicitudes recibidas | No | No | Sí, propias | No |
+| Gestionar encuestas | No | No | Sí, propias | No |
+| Administrar usuarios | No | No | No | Sí |
+
+Los permisos del rol Refugio que requieren gestionar una institución o sus recursos dependen de que el usuario tenga un refugio asociado.
+
+En esta primera versión, el inicio de sesión y los permisos de los usuarios son simulados y se controlan desde el frontend.
 
 ## Tecnologías
 
@@ -110,9 +150,12 @@ En esta primera versión, el inicio de sesión y los permisos de los usuarios so
 | TypeScript | Trabajar con tipos y detectar errores en el código. |
 | Vite | Ejecutar y compilar el proyecto. |
 | React Router | Manejar la navegación y las rutas. |
+| React Context | Gestionar el estado de autenticación del usuario. |
 | CSS | Dar estilo a las pantallas. |
 | Lucide React | Incorporar iconos. |
 | jsPDF y AutoTable | Generar archivos PDF. |
+| sessionStorage | Mantener la sesión simulada del usuario durante la navegación y recarga de la página. |
+| localStorage | Almacenar información simulada en el navegador. |
 | Vitest | Ejecutar pruebas automatizadas. |
 | React Testing Library | Probar componentes y sus comportamientos. |
 | ESLint | Detectar problemas en el código. |
@@ -166,13 +209,27 @@ Para que funcionen las operaciones que utilizan la API, el backend también debe
 
 ## Usuarios de prueba
 
-| Rol | Correo electrónico | Contraseña |
-| --- | --- | --- |
-| Adoptante | adoptante@huellas.com | Demo1234 |
-| Refugio | refugio@huellas.com | Demo1234 |
-| Administrador | admin@huellas.com | Demo1234 |
+| Rol | Usuario o refugio | Correo electrónico | Contraseña |
+| --- | --- | --- | --- |
+| Adoptante | Adoptante Demo | adoptante@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 2 | adoptante2@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 3 | adoptante3@huellas.com | Demo1234 |
+| Adoptante | Adoptante Demo 4 | adoptante4@huellas.com | Demo1234 |
+| Refugio | Refugio Patitas Felices | refugio@huellas.com | Demo1234 |
+| Refugio | Huellitas del Sur | refugio2@huellas.com | Demo1234 |
+| Refugio | Refugio Esperanza Animal | refugio3@huellas.com | Demo1234 |
+| Refugio | Amigos de Cuatro Patas | refugio4@huellas.com | Demo1234 |
+| Administrador | Administrador Demo | admin@huellas.com | Demo1234 |
 
-Estas cuentas son de prueba y fueron creadas para poder recorrer las distintas funcionalidades del prototipo.
+Estas cuentas fueron creadas para recorrer y probar las distintas funcionalidades del prototipo.
+
+Cada usuario con rol Refugio tiene una institución asociada y puede gestionar sus propios animales, solicitudes y encuestas.
+
+La sesión se mantiene al recargar la página mediante sessionStorage y se elimina al cerrar sesión.
+
+Los favoritos, las solicitudes y las encuestas se guardan en el navegador mediante localStorage. Estos datos no se comparten entre diferentes dispositivos o navegadores.
+
+Para probar el proceso completo de adopción, recomendamos utilizar el mismo navegador e iniciar sesión primero como adoptante y luego como el refugio correspondiente.
 
 ## Comandos disponibles
 
@@ -187,13 +244,66 @@ Estas cuentas son de prueba y fueron creadas para poder recorrer las distintas f
 | `npm run test` | Ejecuta las pruebas automatizadas. |
 | `npm run test:watch` | Ejecuta las pruebas al detectar cambios. |
 
-Realizamos pruebas sobre componentes, navegación, permisos, rutas protegidas y funcionalidades del catálogo de animales.
+## Pruebas y calidad del código
+
+Para comprobar el funcionamiento y la calidad del frontend utilizamos pruebas automatizadas, análisis estático del código y pruebas funcionales manuales.
+
+### Pruebas automatizadas
+
+Utilizamos Vitest y React Testing Library para comprobar el comportamiento de componentes y funcionalidades de la aplicación.
+
+Las pruebas incluyen:
+
+- Componentes reutilizables.
+- Botones e inputs.
+- Tarjetas de animales.
+- Header y navegación.
+- Rutas protegidas.
+- Permisos de acceso.
+- Funcionalidades del catálogo de animales.
+
+Para ejecutar las pruebas:
+
+```bash
+npm test
+```
+
+### Análisis estático y compilación
+
+Utilizamos ESLint para detectar errores y malas prácticas en el código.
+
+También verificamos que TypeScript y Vite puedan generar correctamente la compilación de producción.
+
+```bash
+npm run lint
+npm run build
+```
+
+### Pruebas funcionales manuales
+
+Durante la validación del prototipo realizamos pruebas sobre:
+
+- Inicio de sesión y registro mock.
+- Navegación de los distintos roles.
+- Control de permisos y acceso a rutas protegidas.
+- Persistencia y cierre de sesión.
+- Listados, búsquedas, filtros y paginación.
+- Cantidad de registros encontrados.
+- Fichas y formularios de animales y refugios.
+- Alta, edición y eliminación de registros.
+- Exportación de reportes PDF.
+- Solicitudes de adopción y actualización de estados.
+- Visualización de las respuestas de los cuestionarios.
+- Gestión de encuestas mock.
+- Funcionamiento en dispositivos móviles.
+
+Los errores detectados durante las pruebas se registran y corrigen mediante tareas de Jira y ramas individuales en GitHub.
 
 ## Estructura del proyecto
 
 ```text
 huellas-del-sur-frontend/
-├── dist /             # Generada al compilar
+├── dist/              # Generada al compilar
 ├── docs/
 ├── public/
 ├── src/
@@ -241,14 +351,22 @@ Trabajamos con las siguientes ramas:
 
 Mediante los commits y Pull Requests podemos llevar un registro de los cambios realizados por cada integrante.
 
+Antes de integrar los cambios, verificamos el funcionamiento de las funcionalidades modificadas, ejecutamos las pruebas automatizadas y comprobamos el lint y la compilación del proyecto.
+
 ## Despliegue
+
+El Prototipo V1 se encuentra desplegado y disponible para su evaluación.
 
 | Componente | Plataforma | URL |
 | --- | --- | --- |
-| Frontend | Vercel | Pendiente de despliegue |
-| Backend | Render | Pendiente de verificación |
+| Frontend | Vercel | [Acceder a Huellas del Sur](https://huellas-del-sur-frontend.vercel.app) |
+| Backend | Render | [API de Huellas del Sur](https://huellas-del-sur-backend.onrender.com/api/v1/animales) |
 
-Para conectar el frontend con el backend desplegado, debemos configurar la variable `VITE_API_URL` en Vercel con la dirección de nuestra API.
+El frontend se comunica con el backend mediante la variable de entorno VITE_API_URL, configurada en Vercel.
+
+Los despliegues se actualizan automáticamente al integrar cambios en la rama main.
+
+El backend utiliza el plan gratuito de Render, por lo que puede entrar en reposo después de un período de inactividad. La primera consulta puede demorar mientras el servidor vuelve a iniciarse.
 
 ### Repositorios y tablero
 
@@ -265,9 +383,16 @@ Por el momento:
 - Trabajamos con datos simulados (mocks).
 - No contamos con una base de datos real.
 - El inicio de sesión y los permisos son simulados.
-- Algunas funcionalidades guardan información en el almacenamiento local del navegador (LocalStorage).
+- Los controles de autorización se realizan desde el frontend y no representan un mecanismo de seguridad real en el backend.
+- La sesión del usuario se conserva mediante sessionStorage durante la navegación y recarga de la página.
+- Los usuarios registrados de forma simulada no se conservan en el servicio de usuarios al recargar la aplicación.
+- Algunas operaciones sobre usuarios recién registrados pueden verse afectadas después de una recarga.
+- Los favoritos, las solicitudes de adopción y las encuestas se almacenan mediante localStorage.
+- Los cambios realizados sobre animales y refugios se comparten entre los usuarios mientras el backend permanece en ejecución.
+- Los datos almacenados en el navegador no se comparten entre distintos navegadores o dispositivos.
 - No enviamos correos electrónicos reales.
 - Los datos del backend pueden perderse cuando se reinicia el servidor.
+- Las pruebas automatizadas actuales no cubren la totalidad de las funcionalidades del sistema.
 
 Esta versión fue desarrollada con fines académicos y no debe utilizarse con datos personales reales.
 
@@ -290,7 +415,9 @@ Para la versión final tenemos previsto:
 - Incorporar PostgreSQL mediante Supabase.
 - Utilizar Sequelize para trabajar con la base de datos.
 - Implementar autenticación real mediante Supabase Auth.
+- Implementar controles de autorización y permisos desde el backend.
 - Guardar fotografías mediante Supabase Storage.
+- Incorporar persistencia real de usuarios, animales, refugios, solicitudes y encuestas.
 - Mantener el frontend en Vercel y el backend en Render.
 - Mejorar la organización del código.
 - Incorporar nuevas funcionalidades.
@@ -305,4 +432,5 @@ Queremos que Huellas del Sur sea un proyecto gratuito y desarrollado ad honorem,
 ---
 
 **Huellas del Sur — Grupo 13**
+
 Conectamos huellas con hogares. 🐾
