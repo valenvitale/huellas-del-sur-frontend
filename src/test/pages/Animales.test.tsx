@@ -41,9 +41,12 @@ function crearRespuesta(
     };
 }
 
-function renderizarCatalogo(ruta = "/animales") {
+function renderizarCatalogo(
+    ruta = "/animales",
+    usuario: Parameters<typeof crearContextoAuth>[0] = null
+) {
     return render(
-        <AuthContext.Provider value={crearContextoAuth()}>
+        <AuthContext.Provider value={crearContextoAuth(usuario)}>
             <MemoryRouter initialEntries={[ruta]}>
                 <Animales />
             </MemoryRouter>
@@ -375,5 +378,78 @@ describe("Animales", () => {
                 name: "Exportar PDF",
             })
         ).not.toBeInTheDocument();
+    });
+
+    it("permite exportar PDF al adoptante sin registrar animales", async () => {
+        renderizarCatalogo("/animales", {
+            id: "1",
+            nombre: "Adoptante Demo",
+            email: "adoptante@huellas.com",
+            telefono: "2910000000",
+            rol: "adoptante",
+        });
+
+        await screen.findByText("2 animales encontrados");
+
+        expect(
+            screen.getByRole("button", {
+                name: "Exportar PDF",
+            })
+        ).toBeEnabled();
+
+        expect(
+            screen.queryByRole("link", {
+                name: "Registrar animal",
+            })
+        ).not.toBeInTheDocument();
+    });
+
+    it("permite exportar PDF y registrar animales al refugio", async () => {
+        renderizarCatalogo("/animales", {
+            id: "2",
+            nombre: "Refugio Demo",
+            email: "refugio@huellas.com",
+            telefono: "2910000000",
+            rol: "refugio",
+            refugioId: "1",
+        });
+
+        await screen.findByText("2 animales encontrados");
+
+        expect(
+            screen.getByRole("button", {
+                name: "Exportar PDF",
+            })
+        ).toBeEnabled();
+
+        expect(
+            screen.getByRole("link", {
+                name: "Registrar animal",
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("permite exportar PDF y registrar animales al administrador", async () => {
+        renderizarCatalogo("/animales", {
+            id: "3",
+            nombre: "Administrador Demo",
+            email: "admin@huellas.com",
+            telefono: "2910000000",
+            rol: "administrador",
+        });
+
+        await screen.findByText("2 animales encontrados");
+
+        expect(
+            screen.getByRole("button", {
+                name: "Exportar PDF",
+            })
+        ).toBeEnabled();
+
+        expect(
+            screen.getByRole("link", {
+                name: "Registrar animal",
+            })
+        ).toBeInTheDocument();
     });
 });
