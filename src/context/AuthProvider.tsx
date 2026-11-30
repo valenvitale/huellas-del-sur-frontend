@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
 import type {
@@ -17,8 +18,32 @@ interface AuthProviderProps {
     children: ReactNode;
 }
 
+const SESSION_KEY = "hds_usuario";
+
 export default function AuthProvider({ children }: AuthProviderProps) {
-    const [usuario, setUsuario] = useState<Usuario | null>(null);
+    const [usuario, setUsuario] = useState<Usuario | null>(() => {
+        try {
+            const usuarioGuardado = sessionStorage.getItem(SESSION_KEY);
+
+            return usuarioGuardado
+                ? JSON.parse(usuarioGuardado)
+                : null;
+        } catch {
+            return null;
+        }
+    });
+
+    // Mantener la sesión durante la navegación y recarga
+    useEffect(() => {
+        if (usuario) {
+            sessionStorage.setItem(
+                SESSION_KEY,
+                JSON.stringify(usuario)
+            );
+        } else {
+            sessionStorage.removeItem(SESSION_KEY);
+        }
+    }, [usuario]);
 
     function login(credenciales: CredencialesLogin) {
         const usuarioAutenticado = iniciarSesion(credenciales);

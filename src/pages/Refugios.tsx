@@ -10,8 +10,18 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import logoBlanco from "../assets/logo_blanco.png";
 import { Download, CirclePlus } from "lucide-react";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Refugios() {
+    const { usuario } = useAuth();
+
+    const puedeRegistrar =
+        usuario?.rol === "administrador";
+
+    const puedeExportar =
+        usuario?.rol === "administrador" ||
+        (usuario?.rol === "refugio" && Boolean(usuario.refugioId));
+
     const [refugios, setRefugios] = useState<Refugio[]>([]);
     const [busqueda, setBusqueda] = useState("");
     const [localidad, setLocalidad] = useState("");
@@ -54,6 +64,8 @@ export default function Refugios() {
     }, [busqueda, localidad, pagina]);
 
     const handleExportarPDF = async () =>{
+        if (!puedeExportar) return;
+
         try{
             const respuesta = await obtenerRefugios(busqueda, localidad, 1, totalRefugios)
             const refugiosExportar = respuesta.data.refugios
@@ -134,18 +146,22 @@ export default function Refugios() {
                     <p>Conocé los refugios de nuestra comunidad.</p>
                 </div>
                 <div className="refugios-acciones">
-                    <Button 
-                        disabled={cargando || error !== null || totalRefugios === 0}
-                        onClick={handleExportarPDF}
+                    {puedeExportar && (
+                        <Button
+                            disabled={cargando || error !== null || totalRefugios === 0}
+                            onClick={handleExportarPDF}
                         >
-                        <Download size={18} />
-                        Exportar PDF
-                    </Button>
+                            <Download size={18} />
+                            Exportar PDF
+                        </Button>
+                    )}
 
-                    <Button onClick={() => navigate("/refugios/nuevo")}>
-                        <CirclePlus size={18} />
-                        Nuevo refugio
-                    </Button>
+                    {puedeRegistrar && (
+                        <Button onClick={() => navigate("/refugios/nuevo")}>
+                            <CirclePlus size={18} />
+                            Nuevo refugio
+                        </Button>
+                    )}
                 </div>
             </div>
 
