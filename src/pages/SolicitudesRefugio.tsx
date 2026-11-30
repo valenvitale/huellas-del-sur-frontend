@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Solicitud, EstadoSolicitud } from "../types/Solicitud";
-import type { Animal } from "../types/Animal";
+import type { AnimalCatalogo } from "../types/Animal";
 import {
     obtenerSolicitudes,
     actualizarEstadoSolicitud
@@ -20,7 +20,7 @@ export default function SolicitudesRefugio() {
     const [solicitudes, setSolicitudes] = useState<Solicitud[]>(
         obtenerSolicitudes
     );
-    const [animales, setAnimales] = useState<Animal[]>([]);
+    const [animales, setAnimales] = useState<AnimalCatalogo[]>([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
@@ -172,6 +172,10 @@ export default function SolicitudesRefugio() {
 
                                 <p>
                                     <strong>Especie:</strong> {animal?.especie || "No encontrado"}
+                                </p>
+
+                                <p>
+                                    <strong>Refugio:</strong> {animal?.refugio?.nombre || "No encontrado"}
                                 </p>
 
                                 <p>
