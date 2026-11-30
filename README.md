@@ -8,7 +8,7 @@
 
   <p>
     Plataforma web de adopción responsable de animales.<br/>
-    Conectamos refugios y adoptantes de Bahía Blanca y la región.
+    Conectamos refugios y adoptantes de Bahía Blanca y la zona.
   </p>
 
   <p>
@@ -24,184 +24,139 @@
 
 </div>
 
-## Índice
+## 📌 Sobre el proyecto
 
-- [Proyecto académico](#proyecto-académico)
-- [Objetivos](#objetivos)
-- [Alcance del prototipo V1](#alcance-del-prototipo-v1)
-- [Funcionalidades implementadas](#funcionalidades-implementadas)
-- [Roles de usuario](#roles-de-usuario)
-- [Tecnologías utilizadas](#tecnologías-utilizadas)
-- [Requisitos previos](#requisitos-previos)
-- [Instalación](#instalación)
-- [Variables de entorno](#variables-de-entorno)
-- [Ejecución local](#ejecución-local)
-- [Usuarios de prueba](#usuarios-de-prueba)
-- [Comandos disponibles](#comandos-disponibles)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Identidad visual](#identidad-visual)
-- [Control de versiones](#control-de-versiones)
-- [Despliegue](#despliegue)
-- [Limitaciones del prototipo](#limitaciones-del-prototipo)
-- [Documentación complementaria](#documentación-complementaria)
-- [Estado del proyecto](#estado-del-proyecto)
+Huellas del Sur es una plataforma web que busca promover la adopción responsable de animales, conectando refugios y potenciales adoptantes de Bahía Blanca y la región.
 
-## Proyecto académico
+El proyecto nace como Trabajo Final Integrador de la Tecnicatura Universitaria en Programación, con la intención de evolucionar hacia una plataforma de acceso público, gratuita y sin fines de lucro.
 
-Trabajo Final Integrador — Grupo 13.
+## 👥 Integrantes
 
-### Integrantes
+**Grupo 13 — Trabajo Final Integrador 2026**
 
 - Valentina Vitale Haag
 - Alesio Fabián Cragno
 
-## Objetivos
+## 📑 Índice
 
-- Facilitar la búsqueda de animales en adopción.
-- Promover la adopción responsable.
-- Dar mayor visibilidad a los animales y refugios de la región.
-- Centralizar la información de los animales disponibles.
-- Facilitar la gestión de animales, refugios y solicitudes de adopción.
-- Proporcionar una interfaz intuitiva, accesible y fácil de utilizar.
+- [Funcionalidades](#funcionalidades)
+- [Roles de usuario](#roles-de-usuario)
+- [Tecnologías](#tecnologías)
+- [Instalación y ejecución](#instalación-y-ejecución)
+- [Usuarios de prueba](#usuarios-de-prueba)
+- [Comandos disponibles](#comandos-disponibles)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Control de versiones](#control-de-versiones)
+- [Despliegue](#despliegue)
+- [Limitaciones del prototipo](#limitaciones-del-prototipo)
+- [Documentación](#documentación)
+- [Evolución del proyecto](#evolución-del-proyecto)
 
-## Alcance del prototipo V1
-
-El prototipo V1 tiene como objetivo presentar una primera versión funcional y navegable de la plataforma, permitiendo validar sus principales funcionalidades, interfaces y flujos de interacción.
-
-Esta versión utiliza datos simulados y se comunica con una API REST desarrollada en un repositorio independiente.
-
-El prototipo no cuenta con persistencia en una base de datos ni con un sistema de autenticación real.
-
-## Funcionalidades implementadas
-
-### Inicio
-
-- Presentación de la plataforma.
-- Buscador de animales conectado con el catálogo.
-- Acceso directo al módulo de refugios.
+## Funcionalidades
 
 ### Animales
 
-- Catálogo de animales.
-- Búsqueda por nombre.
-- Filtros por especie, tamaño, localidad y estado de adopción.
-- Paginación y contador de resultados.
-- Visualización de fichas individuales.
-- Información general, sanitaria y de comportamiento.
-- Registro, edición y eliminación de animales según el rol del usuario.
-- Confirmación previa a la eliminación.
-- Exportación de resultados en formato PDF.
-- Diferenciación visual de los animales adoptados.
-- Gestión de estados de carga, errores y ausencia de resultados.
+- Catálogo de animales en adopción.
+- Búsqueda, filtros, paginación y contador de resultados.
+- Visualización detallada de animales.
+- Registro, edición y eliminación.
+- Información sanitaria y de comportamiento.
+- Exportación de resultados en PDF.
+- Gestión de animales favoritos.
 
 ### Refugios
 
-- Listado de refugios.
-- Búsqueda y filtrado.
-- Paginación.
-- Visualización de información individual de cada refugio.
+- Listado, búsqueda, filtros y paginación.
+- Visualización de información individual.
+- Gestión de refugios según los permisos del usuario.
+- Gestión de animales asociados.
 
-### Usuarios
+### Adopciones y encuestas
 
-- Inicio de sesión simulado.
-- Registro de usuarios simulado.
+- Envío de solicitudes de adopción.
+- Seguimiento del estado de las solicitudes.
+- Gestión de solicitudes por parte de los refugios.
+- Formularios de adopción configurables.
+- Validación de respuestas obligatorias.
+
+### Usuarios y navegación
+
+- Inicio de sesión y registro simulados.
 - Recuperación de contraseña simulada.
-- Visualización y edición del perfil.
-- Cierre de sesión.
-- Gestión del acceso a determinadas funcionalidades según el rol.
+- Visualización y edición de perfiles.
+- Paneles de gestión según el rol.
+- Rutas protegidas y navegación diferenciada.
+- Diseño responsive.
+- Gestión de errores y página 404.
 
 ## Roles de usuario
 
-La plataforma contempla tres roles principales.
-
-| Rol | Responsabilidad |
+| Rol | Responsabilidades |
 | --- | --- |
-| Adoptante | Consultar animales y refugios e interactuar con el proceso de adopción. |
-| Refugio | Gestionar la información de su refugio y los animales bajo su responsabilidad. |
+| Visitante | Consultar animales y refugios sin iniciar sesión. |
+| Adoptante | Guardar favoritos, solicitar adopciones y consultar su estado. |
+| Refugio | Gestionar animales, solicitudes y encuestas de adopción. |
 | Administrador | Supervisar y gestionar la información general de la plataforma. |
 
-En el prototipo, los permisos se gestionan de manera simulada desde el frontend.
+Los permisos y la autenticación son simulados durante esta etapa del proyecto.
 
-La autorización real y su validación desde el backend forman parte de la evolución prevista para la versión final.
-
-## Tecnologías utilizadas
-
-### Frontend
+## Tecnologías
 
 | Tecnología | Utilización |
 | --- | --- |
-| React 19 | Desarrollo de interfaces mediante componentes. |
-| TypeScript 6 | Tipado estático y definición de modelos. |
-| Vite 8 | Entorno de desarrollo y compilación. |
-| React Router 7 | Navegación y gestión de rutas. |
-| CSS | Estilos e identidad visual. |
+| React | Desarrollo de interfaces. |
+| TypeScript | Tipado estático. |
+| Vite | Desarrollo y compilación. |
+| React Router | Navegación y protección de rutas. |
+| CSS | Diseño e identidad visual. |
 | Lucide React | Iconografía. |
-| jsPDF | Generación de documentos PDF. |
-| jsPDF-AutoTable | Generación de tablas dentro de los PDF. |
-| ESLint | Análisis estático y calidad del código. |
+| jsPDF y AutoTable | Generación de documentos PDF. |
+| Vitest | Ejecución de pruebas automatizadas. |
+| React Testing Library | Pruebas de componentes e interacciones. |
+| ESLint | Análisis estático del código. |
+| Vercel | Despliegue del frontend. |
 
-### Backend
+El frontend se comunica con una API REST desarrollada con Node.js, Express y TypeScript.
 
-El frontend se comunica con una API REST desarrollada mediante:
+## Instalación y ejecución
 
-- Node.js.
-- Express.
-- TypeScript.
-
-El backend se mantiene en un repositorio independiente.
-
-## Requisitos previos
-
-Para ejecutar el proyecto localmente se requiere:
+### Requisitos previos
 
 - Git.
-- Node.js en una versión compatible con Vite 8.
+- Node.js compatible con Vite 8.
 - npm.
-- Backend de Huellas del Sur en ejecución o acceso a una instancia desplegada de la API.
+- Backend de Huellas del Sur disponible.
 
-## Instalación
-
-Clonar el repositorio frontend:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/valenvitale/huellas-del-sur-frontend.git
-```
-
-Ingresar al directorio del proyecto:
-
-```bash
 cd huellas-del-sur-frontend
 ```
 
-Instalar las dependencias:
+### 2. Instalar las dependencias
 
 ```bash
 npm install
 ```
 
-## Variables de entorno
+### 3. Configurar las variables de entorno
 
-Crear un archivo `.env` en la raíz del proyecto tomando como referencia el archivo `.env.example`.
+Crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`.
 
 ```env
 VITE_API_URL=http://localhost:3000/api/v1
 ```
 
-La variable `VITE_API_URL` establece la URL base de la API REST utilizada por el frontend.
-
-Para un entorno de producción, deberá configurarse con la URL correspondiente al backend desplegado.
-
 El archivo `.env` no debe incluirse en el control de versiones.
 
-## Ejecución local
-
-Iniciar el servidor de desarrollo:
+### 4. Ejecutar el proyecto
 
 ```bash
 npm run dev
 ```
 
-Por defecto, la aplicación estará disponible en:
+La aplicación estará disponible, por defecto, en:
 
 http://localhost:5173
 
@@ -209,56 +164,33 @@ Para utilizar las funcionalidades que dependen de la API, el backend deberá enc
 
 ## Usuarios de prueba
 
-El prototipo dispone de usuarios simulados para facilitar la validación de las funcionalidades correspondientes a cada rol.
-
 | Rol | Correo electrónico | Contraseña |
 | --- | --- | --- |
 | Adoptante | adoptante@huellas.com | Demo1234 |
 | Refugio | refugio@huellas.com | Demo1234 |
 | Administrador | admin@huellas.com | Demo1234 |
 
-Estas credenciales se utilizan exclusivamente con fines académicos y de demostración.
+Estas credenciales son simuladas y se utilizan exclusivamente con fines académicos y de demostración.
 
 ## Comandos disponibles
 
 | Comando | Descripción |
 | --- | --- |
-| `npm install` | Instala las dependencias del proyecto. |
+| `npm install` | Instala las dependencias. |
 | `npm run dev` | Inicia el servidor de desarrollo. |
 | `npm run build` | Verifica el tipado y genera la compilación de producción. |
-| `npm run lint` | Ejecuta el análisis estático mediante ESLint. |
-| `npm run preview` | Permite visualizar localmente la compilación de producción. |
+| `npm run preview` | Visualiza la compilación de producción. |
+| `npm run lint` | Ejecuta el análisis estático. |
+| `npm run test` | Ejecuta las pruebas automatizadas. |
+| `npm run test:watch` | Ejecuta las pruebas en modo observación. |
 
-### Compilación
-
-```bash
-npm run build
-```
-
-Los archivos generados se almacenan en el directorio `dist/`.
-
-### Calidad del código
-
-```bash
-npm run lint
-```
-
-Utilizamos ESLint para detectar problemas de código y mantener criterios de desarrollo consistentes.
-
-### Vista previa de producción
-
-```bash
-npm run preview
-```
-
-Este comando requiere haber generado previamente la compilación del proyecto.
+Las pruebas automatizadas contemplan componentes reutilizables, navegación, permisos, rutas protegidas y funcionalidades del catálogo de animales.
 
 ## Estructura del proyecto
 
 ```text
 huellas-del-sur-frontend/
 ├── docs/
-│   └── alcance-prototipo.md
 ├── public/
 ├── src/
 │   ├── assets/
@@ -267,103 +199,91 @@ huellas-del-sur-frontend/
 │   ├── hooks/
 │   ├── mocks/
 │   ├── pages/
+│   ├── routes/
 │   ├── services/
 │   ├── styles/
+│   ├── test/
 │   ├── types/
-│   ├── App.css
 │   ├── App.tsx
-│   ├── index.css
 │   └── main.tsx
 ├── .env.example
 ├── .gitignore
+├── eslint.config.js
 ├── package.json
+├── vite.config.ts
 └── README.md
 ```
 
-### Responsabilidades de los directorios
+La estructura actual del proyecto corresponde al Prototipo V1 y busca separar las responsabilidades de los componentes, las vistas, los servicios, los modelos, los estilos y la gestión del estado compartido.
 
-| Directorio | Responsabilidad |
-| --- | --- |
-| `assets/` | Recursos gráficos e identidad visual. |
-| `components/` | Componentes reutilizables y específicos de cada módulo. |
-| `context/` | Gestión de estados compartidos mediante React Context. |
-| `hooks/` | Hooks personalizados. |
-| `mocks/` | Datos simulados utilizados por el prototipo. |
-| `pages/` | Vistas principales de la aplicación. |
-| `services/` | Comunicación con la API REST. |
-| `styles/` | Estilos globales y específicos de los módulos. |
-| `types/` | Interfaces y tipos de TypeScript. |
-| `public/` | Recursos estáticos de acceso público. |
-| `docs/` | Documentación funcional y técnica. |
+**Esta estructura no representa la arquitectura definitiva de Huellas del Sur.** A medida que avancemos hacia el lanzamiento público de la plataforma, será revisada y refactorizada para mejorar la modularidad, escalabilidad, mantenibilidad, seguridad y reutilización del código.
 
-## Identidad visual
-
-La identidad visual de Huellas del Sur busca transmitir confianza, cercanía, responsabilidad y bienestar animal.
-
-### Paleta de colores
-
-| Color | Código | Utilización |
-| --- | --- | --- |
-| Verde principal | `#416B54` | Botones y elementos principales. |
-| Crema | `#F6F3EC` | Fondos y elementos cálidos. |
-| Terracota | `#D99166` | Elementos destacados. |
-| Verde oscuro | `#26382F` | Textos y contrastes. |
-| Verde claro | `#E8F1E8` | Fondos secundarios. |
-| Verde grisáceo | `#F2F4EF` | Contenedor de filtros de animales. |
+Durante esta evolución, contemplaremos la aplicación de principios SOLID, buenas prácticas de desarrollo y patrones de diseño adecuados a las necesidades reales del sistema.
 
 ## Control de versiones
 
-Utilizamos Git y GitHub para gestionar el código fuente y trabajar de manera colaborativa.
+Utilizamos Git y GitHub para el desarrollo colaborativo y Jira para la planificación, asignación y seguimiento de tareas.
 
-La estrategia de ramas contempla:
+Nuestra estrategia de ramas contempla:
 
-- `main`: versión estable del proyecto.
+- `main`: versión estable.
 - `dev`: integración de funcionalidades.
-- `feature/*`: desarrollo de nuevas funcionalidades.
-- `fix/*`: corrección de errores y mejoras específicas.
+- Ramas individuales por tarea: seguimiento del trabajo de cada integrante.
+- `feature/*`: desarrollo de funcionalidades.
+- `fix/*`: corrección de errores.
+- `docs/*`: documentación del proyecto.
 
-Los cambios se integran mediante Pull Requests.
-
-Utilizamos Jira para organizar las tareas, asignar responsabilidades y realizar el seguimiento del desarrollo.
+Los commits y Pull Requests permiten mantener la trazabilidad de los cambios realizados durante el desarrollo.
 
 ## Despliegue
 
-El despliegue del prototipo contempla los siguientes servicios:
+| Componente | Plataforma | URL |
+| --- | --- | --- |
+| Frontend | Vercel | Pendiente de despliegue |
+| Backend | Render | Pendiente de verificación |
 
-| Componente | Plataforma |
-| --- | --- |
-| Frontend | Vercel |
-| Backend | Render |
+Para el despliegue del frontend, se debe configurar la variable `VITE_API_URL` en Vercel con la URL correspondiente a la API desplegada.
 
-Las URLs de producción se incorporarán una vez finalizada y verificada la configuración de ambos servicios.
+### Repositorios y tablero
+
+- [Repositorio frontend](https://github.com/valenvitale/huellas-del-sur-frontend)
+- [Repositorio backend](https://github.com/valenvitale/huellas-del-sur-backend)
+- [Tablero de Jira](https://huellasdelsur.atlassian.net/jira/software/projects/HDS/boards/1?filter=&groupBy=none)
 
 ## Limitaciones del prototipo
 
-El prototipo V1 presenta las siguientes limitaciones:
+La versión actual corresponde a un prototipo funcional y navegable.
 
-- No cuenta con persistencia en una base de datos.
-- La autenticación y la gestión de sesiones son simuladas.
-- Los permisos del frontend no constituyen un mecanismo de seguridad real.
-- Los datos de prueba pueden restablecerse al reiniciar la aplicación o el backend.
-- La recuperación de contraseña no realiza envíos reales de correos electrónicos.
-- Algunas funcionalidades y reglas de negocio se encuentran simplificadas.
-- La arquitectura está orientada al alcance de esta primera entrega.
+- Utiliza datos simulados.
+- No cuenta con una base de datos persistente.
+- La autenticación y autorización son simuladas.
+- Algunas funcionalidades utilizan almacenamiento local del navegador.
+- No realiza envíos reales de correos electrónicos.
+- Los datos del backend pueden restablecerse al reiniciar el servicio.
 
-Estas limitaciones serán abordadas progresivamente durante el desarrollo de la versión final.
+El prototipo no está destinado al tratamiento de información personal real.
 
-## Documentación complementaria
+## Documentación
 
 | Documento | Descripción |
 | --- | --- |
-| [Alcance del prototipo](docs/alcance-prototipo.md) | Requerimientos de la primera entrega. |
-| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Arquitectura, reestructuración y ciberseguridad. |
-| [Alcance final](docs/alcance-final.md) | Funcionalidades previstas y lanzamiento público. |
+| [Alcance del prototipo](docs/alcance-prototipo.md) | Funcionalidades y requerimientos de la primera entrega. |
+| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Arquitectura, criterios de diseño y seguridad. |
+| [Alcance final](docs/alcance-final.md) | Funcionalidades previstas para el lanzamiento público. |
 
-## Estado del proyecto
+El modelo entidad-relación y los contratos de la API se encuentran documentados en el repositorio backend.
 
-**Prototipo V1 en desarrollo.**
+## Evolución del proyecto
 
-Una vez finalizada la entrega del prototipo, continuaremos con la evolución funcional y arquitectónica de la plataforma, incorporando persistencia real, mecanismos de seguridad, nuevas funcionalidades y mejoras en la organización del código.
+Nuestro objetivo es continuar desarrollando Huellas del Sur después de la entrega académica, incorporando:
+
+- Base de datos PostgreSQL mediante Supabase.
+- Autenticación y autorización reales.
+- Almacenamiento de fotografías.
+- Protección de datos personales y ciberseguridad.
+- Mejoras de arquitectura, accesibilidad y rendimiento.
+- Incorporación progresiva de refugios de Bahía Blanca y la región.
+- Lanzamiento público de la plataforma.
 
 ---
 
