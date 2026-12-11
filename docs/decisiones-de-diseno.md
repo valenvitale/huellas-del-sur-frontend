@@ -160,6 +160,18 @@ Las integraciones externas, como Google Forms, deberán mantenerse separadas de 
 
 La estructura actual del frontend no será necesariamente la definitiva. Evaluaremos una organización modular que facilite el crecimiento del proyecto y reduzca el acoplamiento entre funcionalidades.
 
+### Evolución arquitectónica durante HDS-43
+
+Durante HDS-43 avanzamos en la separación de responsabilidades del frontend, conservando la estructura general, la identidad visual y las funcionalidades del Prototipo V1.
+
+Incorporamos hooks personalizados para gestionar los estados, efectos y operaciones de las funcionalidades de animales y refugios.
+
+También separamos las validaciones del formulario de refugios y la generación de documentos PDF mediante funciones independientes de los componentes.
+
+Estas modificaciones permiten mejorar la mantenibilidad, reducir el acoplamiento y facilitar las pruebas automatizadas.
+
+La estructura, las responsabilidades, los flujos de datos y las convenciones de desarrollo se encuentran documentados en [Arquitectura frontend](./arquitectura-frontend.md).
+
 ## 7. Principios de diseño
 
 Aplicaremos los principios SOLID cuando resulten pertinentes:
@@ -182,6 +194,20 @@ También priorizaremos los siguientes criterios:
 - Documentación de decisiones técnicas relevantes.
 
 Evitaremos incorporar abstracciones o patrones que no aporten beneficios concretos al proyecto.
+
+### Aplicación de principios durante HDS-43
+
+Durante la reestructuración del frontend aplicamos principalmente los siguientes criterios:
+
+- Responsabilidad única (SRP).
+- Separación de presentación y lógica de las funcionalidades.
+- Encapsulamiento de estados y operaciones mediante hooks.
+- Bajo acoplamiento entre hooks y mecanismos de navegación.
+- Alta cohesión de las responsabilidades.
+- Reutilización de componentes y funciones auxiliares.
+- Testeabilidad de hooks y validaciones.
+
+Priorizamos una refactorización progresiva que conserve el comportamiento existente y evite incorporar abstracciones innecesarias.
 
 ## 8. Ciberseguridad y privacidad
 
@@ -263,6 +289,25 @@ Para la versión definitiva ampliaremos la cobertura mediante:
 Aplicaremos TDD cuando resulte conveniente y utilizaremos herramientas de análisis estático para mantener la calidad del código.
 
 También contemplaremos la ejecución automatizada de pruebas y verificaciones mediante pipelines de integración continua.
+
+### Ampliación del testing durante HDS-43
+
+Durante la refactorización del frontend incorporamos 67 nuevas pruebas automatizadas, ampliando la cantidad de tests de 62 a 129.
+
+Las nuevas pruebas verifican el comportamiento de los hooks de animales y refugios, la carga de datos, los filtros, la paginación, las operaciones de guardado y eliminación, el manejo de errores y las validaciones del formulario de refugios.
+
+Al finalizar esta etapa obtuvimos los siguientes resultados:
+
+| Verificación | Resultado |
+| --- | --- |
+| Tests automatizados | 129 de 129 aprobados |
+| Archivos de pruebas | 11 de 11 aprobados |
+| ESLint | Sin errores |
+| Build | Exitoso |
+
+La advertencia de Vite relacionada con el tamaño de algunos archivos generados durante la compilación permanece como una oportunidad de optimización futura.
+
+La estrategia de testing y el detalle de las pruebas incorporadas se encuentran documentados en [Arquitectura frontend](./arquitectura-frontend.md).
 
 ## 10. Infraestructura y mantenimiento
 
