@@ -1,21 +1,22 @@
-import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import type { Refugio } from "../types/Refugio";
-import { obtenerRefugioPorId, eliminarRefugio } from "../services/refugiosService";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import "../styles/Refugios.css";
 import { useAuth } from "../hooks/useAuth";
+import { useRefugioDetalle } from "../hooks/useRefugioDetalle";
 
 export default function RefugioDetalle() {
-    const [refugio, setRefugio] = useState<Refugio | null>(null);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
-    const [eliminando, setEliminando] = useState(false);
-
     const { id } = useParams();
     const navigate = useNavigate();
     const { usuario } = useAuth();
+
+    const {
+        refugio,
+        cargando,
+        error,
+        eliminando,
+        eliminar
+    } = useRefugioDetalle(id);
 
     const puedeEditar =
         usuario?.rol === "administrador" ||
@@ -27,47 +28,6 @@ export default function RefugioDetalle() {
 
     const puedeEliminar =
         usuario?.rol === "administrador";
-
-    useEffect(() => {
-        let activo = true;
-
-        async function cargarRefugio() {
-            setCargando(true);
-            setError("");
-
-            if (!id) {
-                setError("El ID de refugio es inválido.");
-                setCargando(false);
-                return;
-            }
-
-            try {
-                const respuesta = await obtenerRefugioPorId(id);
-
-                if (activo) {
-                    setRefugio(respuesta.data.refugio);
-                }
-            } catch (error) {
-                if (!activo) return;
-
-                if (error instanceof Error) {
-                    setError(error.message);
-                } else {
-                    setError("Error al obtener el refugio.");
-                }
-            } finally {
-                if (activo) {
-                    setCargando(false);
-                }
-            }
-        }
-
-        cargarRefugio();
-
-        return () => {
-            activo = false;
-        };
-    }, [id]);
 
     async function handleEliminar() {
         if (!id || !puedeEliminar) {
@@ -81,10 +41,8 @@ export default function RefugioDetalle() {
 
         if (!confirmado) return;
 
-        setEliminando(true);
-
         try {
-            const respuesta = await eliminarRefugio(id);
+            const respuesta = await eliminar();
             window.alert(respuesta.msg);
             navigate("/refugios");
         } catch (error) {
@@ -93,8 +51,6 @@ export default function RefugioDetalle() {
             } else {
                 window.alert("No se pudo eliminar el refugio.");
             }
-        } finally {
-            setEliminando(false);
         }
     }
 

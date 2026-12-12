@@ -261,6 +261,27 @@ Las pruebas incluyen:
 - Rutas protegidas.
 - Permisos de acceso.
 - Funcionalidades del catálogo de animales.
+- Hooks personalizados de animales y refugios.
+- Estados de carga y manejo de errores.
+- Búsquedas, filtros y paginación.
+- Carga y eliminación de refugios.
+- Creación y actualización de refugios.
+- Validación y normalización de datos.
+
+### Estado actual del testing
+
+Durante HDS-43 incorporamos 67 nuevas pruebas automatizadas como parte de la refactorización del frontend.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Tests del Prototipo V1 | 62 |
+| Tests incorporados durante HDS-43 | 67 |
+| Tests aprobados | 129 de 129 |
+| Archivos de pruebas aprobados | 11 de 11 |
+| ESLint | Sin errores |
+| Build | Exitoso |
+
+La compilación mantiene una advertencia no bloqueante de Vite relacionada con el tamaño de algunos archivos generados, que será considerada en futuras optimizaciones.
 
 Para ejecutar las pruebas:
 
@@ -309,6 +330,10 @@ huellas-del-sur-frontend/
 ├── src/
 │   ├── assets/
 │   ├── components/
+│   │   ├── animales/
+│   │   ├── layout/
+│   │   ├── refugios/
+│   │   └── ui/
 │   ├── context/
 │   ├── hooks/
 │   ├── mocks/
@@ -317,8 +342,19 @@ huellas-del-sur-frontend/
 │   ├── services/
 │   ├── styles/
 │   ├── test/
+│   │   ├── components/
+│   │   ├── fixtures/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── validation/
+│   │   └── setup.ts
 │   ├── types/
+│   ├── utils/
+│   ├── validation/
+│   ├── App.css
 │   ├── App.tsx
+│   ├── index.css
 │   └── main.tsx
 ├── .env.example
 ├── .gitignore
@@ -328,13 +364,42 @@ huellas-del-sur-frontend/
 └── README.md
 ```
 
-Organizamos el proyecto en distintas carpetas para separar los componentes, las pantallas, los servicios, los tipos y los estilos.
+Organizamos el proyecto en distintas carpetas para separar las responsabilidades y facilitar la comprensión, el mantenimiento y la ampliación del código.
 
-**Esta estructura corresponde al Prototipo V1 y no será la definitiva.**
+### Arquitectura frontend
 
-A medida que avancemos con el proyecto, vamos a reorganizar y mejorar el código para que sea más fácil de entender, mantener y ampliar.
+Durante HDS-43 avanzamos en la reestructuración del frontend mediante la separación de responsabilidades:
 
-También buscamos aplicar principios SOLID, patrones de diseño y buenas prácticas de programación cuando sea necesario.
+| Carpeta | Responsabilidad |
+| --- | --- |
+| `assets/` | Recursos gráficos. |
+| `components/` | Componentes visuales reutilizables y específicos de cada módulo. |
+| `context/` | Estado global de autenticación. |
+| `hooks/` | Estados, efectos y lógica de las funcionalidades. |
+| `mocks/` | Datos simulados. |
+| `pages/` | Pantallas y coordinación de la interfaz. |
+| `routes/` | Navegación y protección de rutas. |
+| `services/` | Acceso a datos y comunicación con la API. |
+| `styles/` | Estilos visuales. |
+| `test/` | Pruebas automatizadas y fixtures. |
+| `types/` | Tipos, interfaces y contratos de TypeScript. |
+| `utils/` | Funciones auxiliares, como la generación de PDF. |
+| `validation/` | Validaciones independientes de React. |
+
+El flujo habitual de una funcionalidad que consume la API es el siguiente:
+
+```mermaid
+flowchart LR
+    A[Página o componente] --> B[Hook]
+    B --> C[Servicio]
+    C --> D[API REST]
+```
+
+Priorizamos la responsabilidad única (SRP), el encapsulamiento, la reutilización de código, el bajo acoplamiento y la facilidad para realizar pruebas automatizadas.
+
+Esta arquitectura constituye una base para continuar el desarrollo de Huellas del Sur y evolucionará según las necesidades del proyecto.
+
+Para conocer en detalle la arquitectura, las responsabilidades, los flujos de datos y las convenciones de desarrollo, consultar [Arquitectura frontend](docs/arquitectura-frontend.md).
 
 ## Control de versiones
 
@@ -344,8 +409,9 @@ Trabajamos con las siguientes ramas:
 
 - `main`: versión estable del proyecto.
 - `dev`: rama donde integramos los cambios.
+- `release/v1`: preservación de la versión entregada del Prototipo V1.
 - Ramas individuales por tarea: permiten identificar el trabajo de cada integrante.
-- `feature/*`: nuevas funcionalidades.
+- `feature/*`: nuevas funcionalidades y refactorizaciones.
 - `fix/*`: corrección de errores.
 - `docs/*`: cambios en la documentación.
 
@@ -401,14 +467,29 @@ Esta versión fue desarrollada con fines académicos y no debe utilizarse con da
 | Documento | Descripción |
 | --- | --- |
 | [Alcance del prototipo](docs/alcance-prototipo.md) | Funcionalidades de la primera entrega. |
-| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Decisiones técnicas y mejoras que queremos realizar. |
+| [Decisiones de diseño](docs/decisiones-de-diseno.md) | Decisiones técnicas y estrategia de evolución arquitectónica. |
 | [Alcance final](docs/alcance-final.md) | Funcionalidades previstas para la versión final. |
+| [Arquitectura frontend](docs/arquitectura-frontend.md) | Estructura, responsabilidades, flujos de datos, principios de diseño y convenciones de desarrollo del frontend. |
 
 El diagrama entidad-relación y los contratos de la API se encuentran en el repositorio backend.
 
 ## Evolución del proyecto
 
 Nuestra intención es continuar desarrollando Huellas del Sur después de la entrega académica y convertirlo en una plataforma que pueda ser utilizada por refugios y adoptantes reales.
+
+### Evolución posterior al Prototipo V1
+
+Durante HDS-43 iniciamos la evolución arquitectónica del frontend mediante las siguientes modificaciones:
+
+- Extracción de la lógica de los listados de animales y refugios mediante hooks personalizados.
+- Separación de la lógica del detalle y del formulario de refugios.
+- Extracción de las validaciones del formulario de refugios.
+- Separación de las funciones responsables de generar documentos PDF.
+- Incorporación de 67 nuevas pruebas automatizadas.
+- Documentación de la arquitectura frontend y las convenciones de desarrollo.
+- Preservación del Prototipo V1 mediante la rama `release/v1`.
+
+Estas modificaciones buscan mejorar la mantenibilidad y la testeabilidad del código, conservando las funcionalidades existentes.
 
 Para la versión final tenemos previsto:
 

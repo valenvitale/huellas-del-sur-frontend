@@ -1,19 +1,31 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { obtenerRefugios } from "../services/refugiosService";
-import type { Refugio } from "../types/Refugio";
 import Card from "../components/ui/Card";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import "../styles/Refugios.css";
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
-import logoBlanco from "../assets/logo_blanco.png";
 import { Download, CirclePlus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { useRefugios } from "../hooks/useRefugios";
+import { generarRefugiosPDF } from "../utils/refugiosPdf";
 
 export default function Refugios() {
     const { usuario } = useAuth();
+
+    const {
+        refugios,
+        busqueda,
+        localidad,
+        pagina,
+        totalPaginas,
+        totalRefugios,
+        cargando,
+        error,
+        cambiarBusqueda,
+        cambiarLocalidad,
+        paginaAnterior,
+        paginaSiguiente
+    } = useRefugios();
 
     const puedeRegistrar =
         usuario?.rol === "administrador";
@@ -22,46 +34,7 @@ export default function Refugios() {
         usuario?.rol === "administrador" ||
         (usuario?.rol === "refugio" && Boolean(usuario.refugioId));
 
-    const [refugios, setRefugios] = useState<Refugio[]>([]);
-    const [busqueda, setBusqueda] = useState("");
-    const [localidad, setLocalidad] = useState("");
-    const [pagina, setPagina] = useState(1);
-    const [totalPaginas, setTotalPaginas] = useState(1);
-    const [totalRefugios, setTotalRefugios] = useState(0);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
     const navigate = useNavigate();
-
-    useEffect(() => {
-        let activo = true;
-
-        obtenerRefugios(busqueda, localidad, pagina, 2)
-            .then((respuesta) => {
-                if (!activo) return;
-
-                setError(null);
-                setRefugios(respuesta.data.refugios);
-                setTotalPaginas(respuesta.data.pagination.totalPages);
-                setTotalRefugios(respuesta.data.pagination.total);
-            })
-            .catch(() => {
-                if (!activo) return;
-
-                setError("No se pudieron cargar los refugios.");
-                setRefugios([]);
-                setTotalRefugios(0);
-            })
-            .finally(() => {
-                if (!activo) return;
-
-                setCargando(false);
-            });
-
-        return () => {
-            activo = false;
-        };
-    }, [busqueda, localidad, pagina]);
 
     const handleExportarPDF = async () =>{
         if (!puedeExportar) return;
@@ -69,70 +42,7 @@ export default function Refugios() {
         try{
             const respuesta = await obtenerRefugios(busqueda, localidad, 1, totalRefugios)
             const refugiosExportar = respuesta.data.refugios
-            
-            const doc = new jsPDF({
-                orientation: "landscape",
-                unit: "mm",
-                format: "a4",
-            });
-            doc.setFillColor("#416b54");
-            doc.rect(0, 0, 297, 35, "F");
-            doc.addImage(logoBlanco, "PNG", 5, 2, 45, 30);
-            doc.setTextColor("#ffffff");
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(20);
-            doc.text("Huellas del Sur - Reporte de refugios", 45, 17);
-            const fecha = new Date().toLocaleDateString("es-AR")
-            doc.setFontSize(11);
-            doc.text(`Fecha de generación: ${fecha}`, 45, 27);
-            doc.setTextColor("#26382f");
-            doc.setFontSize(11);
-            doc.setFont("helvetica", "bold");
-            doc.text(`Total de refugios: ${refugiosExportar.length}`, 14, 43);
-            autoTable(doc, {
-                startY: 50,
-                margin: {
-                    bottom: 20
-                },
-                headStyles: {
-                    fillColor: "#416b54",
-                    textColor: "#ffffff",
-                    fontStyle: "bold"
-                },
-                alternateRowStyles: {
-                    fillColor: "#e8f1e8"
-                },
-                styles: {
-                    textColor: "#26382f",
-                    fontSize: 10,
-                    cellPadding: 3
-                },
-                head: [["Nombre", "Dirección", "Localidad", "Teléfono", "Email", "Estado"]],
-                body: refugiosExportar.map((refugio)=>[
-                    refugio.nombre,
-                    refugio.direccion,
-                    refugio.localidad,
-                    refugio.telefono,
-                    refugio.email ?? "Sin email",
-                    refugio.estado === "activo" ? "Activo" : "Inactivo"
-                ])
-            });
-
-            const totalPaginasPDF = doc.getNumberOfPages();
-            for (let i = 1; i <= totalPaginasPDF; i++) {
-                doc.setPage(i);
-                doc.setFillColor("#26382f");
-                doc.rect(0, 195, 297, 15, "F");
-                doc.setTextColor("#ffffff");
-                doc.setFontSize(10);
-                doc.setFont("helvetica", "normal");
-                doc.text("Huellas del Sur - Adopción responsable", 14, 204);
-                doc.text(`Página ${i} de ${totalPaginasPDF}`, 283, 204, {
-                    align: "right"
-                });
-            }
-
-            doc.save("refugios.pdf");
+            generarRefugiosPDF(refugiosExportar);
         }catch{
             alert("No se pudo generar el reporte PDF.")
         }
@@ -170,22 +80,14 @@ export default function Refugios() {
                     label="Buscar por nombre"
                     placeholder="Ingresá el nombre del refugio"
                     value={busqueda}
-                    onChange={(e) => {
-                        setCargando(true);
-                        setBusqueda(e.target.value);
-                        setPagina(1);
-                    }}
+                    onChange={(e) => cambiarBusqueda(e.target.value)}
                 />
 
                 <Input
                     label="Localidad"
                     placeholder="Ej.: Bahía Blanca"
                     value={localidad}
-                    onChange={(e) => {
-                        setCargando(true);
-                        setLocalidad(e.target.value);
-                        setPagina(1);
-                    }}
+                    onChange={(e) => cambiarLocalidad(e.target.value)}
                 />
             </div>
 
@@ -226,10 +128,7 @@ export default function Refugios() {
             {!cargando && !error && totalRefugios > 0 && (
                 <div className="refugios-pagination">
                     <Button
-                        onClick={() => {
-                            setCargando(true);
-                            setPagina(pagina - 1);
-                        }}
+                        onClick={paginaAnterior}
                         disabled={pagina === 1}
                     >
                         ← Anterior
@@ -240,10 +139,7 @@ export default function Refugios() {
                     </span>
 
                     <Button
-                        onClick={() => {
-                            setCargando(true);
-                            setPagina(pagina + 1);
-                        }}
+                        onClick={paginaSiguiente}
                         disabled={pagina >= totalPaginas}
                     >
                         Siguiente →
