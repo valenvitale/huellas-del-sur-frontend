@@ -4,6 +4,7 @@ import {
     obtenerRefugioPorId,
     eliminarRefugio
 } from "../services/refugiosService";
+import { obtenerMensajeError } from "../utils/obtenerMensajeError";
 
 export function useRefugioDetalle(id?: string) {
     const [refugio, setRefugio] = useState<Refugio | null>(null);
@@ -33,11 +34,9 @@ export function useRefugioDetalle(id?: string) {
             } catch (error) {
                 if (!activo) return;
 
-                if (error instanceof Error) {
-                    setError(error.message);
-                } else {
-                    setError("Error al obtener el refugio.");
-                }
+                setError(
+                    obtenerMensajeError(error, "Error al obtener el refugio.")
+                );
             } finally {
                 if (activo) {
                     setCargando(false);

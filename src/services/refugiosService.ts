@@ -1,19 +1,53 @@
+import { filtrosRefugioSchema } from "../validation/refugio.schema";
 import type {
     RefugiosResponse,
     RefugioResponse,
-    RefugioInput,
     EliminarRefugioResponse,
 } from "../types/Refugio";
 
+import type {
+    CrearRefugioDTO,
+    ActualizarRefugioDTO,
+    FiltrarRefugiosDTO,
+} from "../dtos/refugio.dto";
+
 const API_URL = `${import.meta.env.VITE_API_URL}/refugios`;
+
+// Procesar respuestas HTTP y centralizar el manejo de errores
+async function procesarRespuesta<T>(
+    respuesta: Response,
+    mensajeError: string
+): Promise<T> {
+    const datos = await respuesta.json().catch(() => {
+        throw new Error(mensajeError);
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(datos?.msg || mensajeError);
+    }
+
+    return datos as T;
+}
 
 // Obtener listado de refugios
 export async function obtenerRefugios(
-    nombre?: string,
-    localidad?: string,
-    page: number = 1,
-    limit: number = 2,
+    filtros: FiltrarRefugiosDTO = {}
 ): Promise<RefugiosResponse> {
+    const resultado = filtrosRefugioSchema.safeParse(filtros);
+
+    if (!resultado.success) {
+        throw new Error("Los filtros de refugios son inválidos.");
+    }
+
+    const {
+        nombre,
+        localidad,
+        page = 1,
+        limit = 2,
+        sortBy,
+        order
+    } = resultado.data;
+
     const url = new URL(API_URL);
 
     if (nombre) {
@@ -27,13 +61,20 @@ export async function obtenerRefugios(
     url.searchParams.set("page", String(page));
     url.searchParams.set("limit", String(limit));
 
-    const respuesta = await fetch(url.toString());
-
-    if (!respuesta.ok) {
-        throw new Error("Error al obtener los refugios");
+    if (sortBy) {
+        url.searchParams.set("sortBy", sortBy);
     }
 
-    return await respuesta.json();
+    if (order) {
+        url.searchParams.set("order", order);
+    }
+
+    const respuesta = await fetch(url.toString());
+
+    return procesarRespuesta<RefugiosResponse>(
+        respuesta,
+        "Error al obtener los refugios"
+    );
 }
 
 // Obtener un refugio por ID
@@ -41,20 +82,16 @@ export async function obtenerRefugioPorId(
     id: string
 ): Promise<RefugioResponse> {
     const respuesta = await fetch(`${API_URL}/${id}`);
-    const datos = await respuesta.json();
 
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al obtener el refugio"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta<RefugioResponse>(
+        respuesta,
+        "Error al obtener el refugio"
+    );
 }
 
 // Crear un refugio
 export async function crearRefugio(
-    refugio: RefugioInput
+    refugio: CrearRefugioDTO
 ): Promise<RefugioResponse> {
     const respuesta = await fetch(API_URL, {
         method: "POST",
@@ -64,21 +101,16 @@ export async function crearRefugio(
         body: JSON.stringify(refugio),
     });
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al crear el refugio"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta<RefugioResponse>(
+        respuesta,
+        "Error al crear el refugio"
+    );
 }
 
 // Actualizar un refugio
 export async function actualizarRefugio(
     id: string,
-    refugio: RefugioInput
+    refugio: ActualizarRefugioDTO
 ): Promise<RefugioResponse> {
     const respuesta = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
@@ -88,15 +120,10 @@ export async function actualizarRefugio(
         body: JSON.stringify(refugio),
     });
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al actualizar el refugio"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta<RefugioResponse>(
+        respuesta,
+        "Error al actualizar el refugio"
+    );
 }
 
 // Eliminar un refugio
@@ -107,13 +134,8 @@ export async function eliminarRefugio(
         method: "DELETE",
     });
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al eliminar el refugio"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta<EliminarRefugioResponse>(
+        respuesta,
+        "Error al eliminar el refugio"
+    );
 }

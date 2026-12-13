@@ -63,12 +63,10 @@ export default function AnimalEditar() {
                     );
                 }
 
-                const respuestaRefugios = await obtenerRefugios(
-                    undefined,
-                    undefined,
-                    1,
-                    100
-                );
+                const respuestaRefugios = await obtenerRefugios({
+                    page: 1,
+                    limit: 100
+                });
 
                 const opciones = respuestaRefugios.data.refugios
                     .filter(

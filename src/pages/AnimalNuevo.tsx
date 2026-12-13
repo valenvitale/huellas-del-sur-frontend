@@ -35,12 +35,10 @@ export default function AnimalNuevo() {
 
         async function cargarRefugios() {
             try {
-                const respuesta = await obtenerRefugios(
-                    undefined,
-                    undefined,
-                    1,
-                    100
-                );
+                const respuesta = await obtenerRefugios({
+                    page: 1,
+                    limit: 100
+                });
 
                 const opciones = respuesta.data.refugios
                     .filter(

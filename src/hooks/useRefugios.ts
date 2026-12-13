@@ -1,21 +1,30 @@
 import { useEffect, useState } from "react";
 import { obtenerRefugios } from "../services/refugiosService";
 import type { Refugio } from "../types/Refugio";
+import { usePaginacion } from "./usePaginacion";
+import { obtenerMensajeError } from "../utils/obtenerMensajeError";
 
 export function useRefugios() {
     const [refugios, setRefugios] = useState<Refugio[]>([]);
     const [busqueda, setBusqueda] = useState("");
     const [localidad, setLocalidad] = useState("");
-    const [pagina, setPagina] = useState(1);
-    const [totalPaginas, setTotalPaginas] = useState(1);
     const [totalRefugios, setTotalRefugios] = useState(0);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
+    const {
+        pagina,
+        totalPaginas,
+        setTotalPaginas,
+        reiniciarPagina,
+        paginaAnterior: retrocederPagina,
+        paginaSiguiente: avanzarPagina
+    } = usePaginacion();
+
     useEffect(() => {
         let activo = true;
 
-        obtenerRefugios(busqueda, localidad, pagina, 2)
+        obtenerRefugios({nombre: busqueda, localidad: localidad, page: pagina, limit: 2})
             .then((respuesta) => {
                 if (!activo) return;
 
@@ -24,10 +33,12 @@ export function useRefugios() {
                 setTotalPaginas(respuesta.data.pagination.totalPages);
                 setTotalRefugios(respuesta.data.pagination.total);
             })
-            .catch(() => {
+            .catch((error) => {
                 if (!activo) return;
 
-                setError("No se pudieron cargar los refugios.");
+                setError(
+                    obtenerMensajeError(error, "No se pudieron cargar los refugios.")
+                );
                 setRefugios([]);
                 setTotalRefugios(0);
             })
@@ -40,32 +51,32 @@ export function useRefugios() {
         return () => {
             activo = false;
         };
-    }, [busqueda, localidad, pagina]);
+    }, [busqueda, localidad, pagina, setTotalPaginas]);
 
     const cambiarBusqueda = (valor: string) =>{
         if (valor === busqueda && pagina === 1) return;
         setCargando(true);
         setBusqueda(valor);
-        setPagina(1);
+        reiniciarPagina();
     };
 
     const cambiarLocalidad = (valor: string) =>{
         if (valor === localidad && pagina === 1) return;
         setCargando(true);
         setLocalidad(valor)
-        setPagina(1);
+        reiniciarPagina();
     };
 
     const paginaAnterior = () =>{
         if(pagina > 1){
-            setPagina(pagina - 1);
+            retrocederPagina();
             setCargando(true);
         }
     };
 
     const paginaSiguiente = () =>{
         if(pagina < totalPaginas){
-            setPagina(pagina + 1)
+            avanzarPagina();
             setCargando(true);
         }
     };

@@ -22,6 +22,7 @@
   <img src="https://img.shields.io/badge/Express-5-404040?style=flat-square&logo=express&logoColor=white"/>
   <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white"/>
   <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Zod-4-3E67B1?style=flat-square&logo=zod&logoColor=white"/>
 
 </div>
 
@@ -148,6 +149,7 @@ En esta primera versión, el inicio de sesión y los permisos de los usuarios so
 | --- | --- |
 | React | Crear las interfaces de la aplicación. |
 | TypeScript | Trabajar con tipos y detectar errores en el código. |
+| Zod 4 | Validar datos en tiempo de ejecución y derivar los DTOs de refugios a partir de esquemas. |
 | Vite | Ejecutar y compilar el proyecto. |
 | React Router | Manejar la navegación y las rutas. |
 | React Context | Gestionar el estado de autenticación del usuario. |
@@ -267,17 +269,22 @@ Las pruebas incluyen:
 - Carga y eliminación de refugios.
 - Creación y actualización de refugios.
 - Validación y normalización de datos.
+- Componentes de filtros, listado, tarjetas y paginación de refugios.
+- Hooks de paginación y exportación PDF.
+- Servicio de refugios: peticiones HTTP simuladas, filtros, ordenamiento y manejo de errores.
+- Esquemas de Zod y utilidad de mensajes de error.
 
 ### Estado actual del testing
 
-Durante HDS-43 incorporamos 67 nuevas pruebas automatizadas como parte de la refactorización del frontend.
+Durante HDS-43 incorporamos 67 nuevas pruebas automatizadas como parte de la refactorización del frontend. En HDS-45 incorporamos otras 83 pruebas para los componentes, hooks, servicio, validaciones y utilidades del módulo de refugios.
 
 | Indicador | Resultado |
 | --- | ---: |
 | Tests del Prototipo V1 | 62 |
 | Tests incorporados durante HDS-43 | 67 |
-| Tests aprobados | 129 de 129 |
-| Archivos de pruebas aprobados | 11 de 11 |
+| Tests incorporados durante HDS-45 | 83 |
+| Tests aprobados | 212 de 212 |
+| Archivos de pruebas aprobados | 20 de 20 |
 | ESLint | Sin errores |
 | Build | Exitoso |
 
@@ -318,6 +325,8 @@ Durante la validación del prototipo realizamos pruebas sobre:
 - Gestión de encuestas mock.
 - Funcionamiento en dispositivos móviles.
 
+Durante HDS-45 también se comprobó manualmente el módulo de refugios con el backend en ejecución, incluyendo listados, filtros, formularios, permisos, exportación PDF y compatibilidad con los formularios de animales.
+
 Los errores detectados durante las pruebas se registran y corrigen mediante tareas de Jira y ramas individuales en GitHub.
 
 ## Estructura del proyecto
@@ -335,6 +344,7 @@ huellas-del-sur-frontend/
 │   │   ├── refugios/
 │   │   └── ui/
 │   ├── context/
+│   ├── dtos/
 │   ├── hooks/
 │   ├── mocks/
 │   ├── pages/
@@ -347,6 +357,8 @@ huellas-del-sur-frontend/
 │   │   ├── hooks/
 │   │   ├── pages/
 │   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
 │   │   ├── validation/
 │   │   └── setup.ts
 │   ├── types/
@@ -368,13 +380,14 @@ Organizamos el proyecto en distintas carpetas para separar las responsabilidades
 
 ### Arquitectura frontend
 
-Durante HDS-43 avanzamos en la reestructuración del frontend mediante la separación de responsabilidades:
+Durante HDS-43 y HDS-45 avanzamos en la reestructuración del frontend mediante la separación de responsabilidades:
 
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `assets/` | Recursos gráficos. |
 | `components/` | Componentes visuales reutilizables y específicos de cada módulo. |
 | `context/` | Estado global de autenticación. |
+| `dtos/` | Contratos de entrada del servicio de refugios, inferidos a partir de esquemas de Zod. |
 | `hooks/` | Estados, efectos y lógica de las funcionalidades. |
 | `mocks/` | Datos simulados. |
 | `pages/` | Pantallas y coordinación de la interfaz. |
@@ -383,8 +396,8 @@ Durante HDS-43 avanzamos en la reestructuración del frontend mediante la separa
 | `styles/` | Estilos visuales. |
 | `test/` | Pruebas automatizadas y fixtures. |
 | `types/` | Tipos, interfaces y contratos de TypeScript. |
-| `utils/` | Funciones auxiliares, como la generación de PDF. |
-| `validation/` | Validaciones independientes de React. |
+| `utils/` | Funciones auxiliares, como la generación de PDF y la obtención de mensajes de error. |
+| `validation/` | Validaciones independientes de React y esquemas de Zod para refugios. |
 
 El flujo habitual de una funcionalidad que consume la API es el siguiente:
 
@@ -394,6 +407,8 @@ flowchart LR
     B --> C[Servicio]
     C --> D[API REST]
 ```
+
+En el módulo de refugios, los DTOs de creación, actualización y filtros se derivan de los esquemas de Zod mediante `z.infer`. Los formularios validan los datos antes de guardarlos y el servicio valida los filtros antes de realizar la petición HTTP. El procesamiento de respuestas HTTP se centraliza en `procesarRespuesta` y los hooks utilizan `obtenerMensajeError` para recuperar mensajes de error o recurrir a mensajes alternativos.
 
 Priorizamos la responsabilidad única (SRP), el encapsulamiento, la reutilización de código, el bajo acoplamiento y la facilidad para realizar pruebas automatizadas.
 
@@ -488,6 +503,18 @@ Durante HDS-43 iniciamos la evolución arquitectónica del frontend mediante las
 - Incorporación de 67 nuevas pruebas automatizadas.
 - Documentación de la arquitectura frontend y las convenciones de desarrollo.
 - Preservación del Prototipo V1 mediante la rama `release/v1`.
+
+Durante HDS-45 continuamos la evolución del módulo de refugios mediante:
+
+- Extracción de `RefugioCard`, `FiltrosRefugios`, `ListadoRefugios` y `PaginacionRefugios`.
+- Extracción de los hooks `usePaginacion` y `useExportarRefugiosPDF`, con estado de exportación independiente.
+- Centralización del procesamiento de respuestas HTTP y del manejo de mensajes de error.
+- Incorporación de DTOs de creación, actualización y filtros inferidos mediante Zod 4.
+- Validación de formularios, filtros y paginación, conservando las reglas existentes de teléfono y email.
+- Compatibilidad del servicio con los parámetros de ordenamiento `sortBy` y `order`, sin incorporar controles visuales nuevos.
+- Adaptación de los formularios de alta y edición de animales al nuevo contrato del servicio de refugios.
+- Incorporación de 83 nuevas pruebas automatizadas y verificación de 212 tests en total.
+- Pruebas funcionales manuales con el backend en ejecución.
 
 Estas modificaciones buscan mejorar la mantenibilidad y la testeabilidad del código, conservando las funcionalidades existentes.
 
