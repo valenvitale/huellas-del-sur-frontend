@@ -53,7 +53,12 @@ describe("useRefugios", () => {
         expect(resultado.current.pagina).toBe(1);
         expect(resultado.current.error).toBeNull();
 
-        expect(obtenerRefugiosMock).toHaveBeenCalledWith("", "", 1, 2);
+        expect(obtenerRefugiosMock).toHaveBeenCalledWith({
+            nombre: "",
+            localidad: "",
+            page: 1,
+            limit: 2
+        });
     });
 
     it("Debe devolver un error al obtener los refugios", async () => {
@@ -67,7 +72,7 @@ describe("useRefugios", () => {
             expect(resultado.current.cargando).toBe(false);
         });
 
-        expect(resultado.current.error).toBe("No se pudieron cargar los refugios.");
+        expect(resultado.current.error).toBe("Error de conexión");
         expect(resultado.current.refugios).toEqual([]);
         expect(resultado.current.totalRefugios).toBe(0);
     });
@@ -112,7 +117,12 @@ describe("useRefugios", () => {
         expect(resultado.current.pagina).toBe(1);
         expect(resultado.current.error).toBeNull();
 
-        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith("Patitas", "", 1, 2);
+        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith({
+            nombre: "Patitas",
+            localidad: "",
+            page: 1,
+            limit: 2
+        });
     });
 
     it("Debe filtrar los refugios por localidad correctamente", async () => {
@@ -140,7 +150,12 @@ describe("useRefugios", () => {
         expect(resultado.current.pagina).toBe(1);
         expect(resultado.current.error).toBeNull();
 
-        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith("", "Punta Alta", 1, 2);
+        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith({
+            nombre: "",
+            localidad: "Punta Alta",
+            page: 1,
+            limit: 2
+        });
     });
 
     it("Debe avanzar a la siguiente página correctamente", async () => {
@@ -171,8 +186,14 @@ describe("useRefugios", () => {
         expect(resultado.current.totalRefugios).toBe(3);
         expect(resultado.current.refugios).toEqual([refugio2]);
 
-        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith("", "", 2, 2);
+        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith({
+            nombre: "",
+            localidad: "",
+            page: 2,
+            limit: 2
+        });
     });
+
     it("Debe retroceder a la página anterior correctamente", async () => {
         obtenerRefugiosMock.mockResolvedValue(
             crearRespuesta([refugio1, refugio2], 1, 2, 3)
@@ -213,8 +234,14 @@ describe("useRefugios", () => {
         expect(resultado.current.pagina).toBe(1);
         expect(resultado.current.refugios).toEqual([refugio1, refugio2]);
 
-        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith("", "", 1, 2);
+        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith({
+            nombre: "",
+            localidad: "",
+            page: 1,
+            limit: 2
+        });
     });
+
     it("No debe retroceder si se encuentra en la primera página", async () => {
         const { result: resultado } = renderHook(() => useRefugios());
 
@@ -292,7 +319,12 @@ describe("useRefugios", () => {
         expect(resultado.current.totalPaginas).toBe(1);
         expect(resultado.current.refugios).toEqual([refugio1]);
 
-        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith("Patitas", "", 1, 2);
+        expect(obtenerRefugiosMock).toHaveBeenLastCalledWith({
+            nombre: "Patitas",
+            localidad: "",
+            page: 1,
+            limit: 2
+        });
     });
 
     it("No debe realizar otra petición si los filtros no cambian", async () => {

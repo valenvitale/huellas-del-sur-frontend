@@ -6,6 +6,7 @@ import {
     actualizarRefugio
 } from "../services/refugiosService";
 import { validarRefugio } from "../validation/validarRefugio";
+import { obtenerMensajeError } from "../utils/obtenerMensajeError";
 
 const refugioInicial: RefugioInput = {
     nombre: "",
@@ -66,11 +67,9 @@ export function useFormularioRefugio(
             } catch (error) {
                 if (!activo) return;
 
-                if (error instanceof Error) {
-                    setErrorCarga(error.message);
-                } else {
-                    setErrorCarga("Error al cargar el refugio.");
-                }
+                setErrorCarga(
+                    obtenerMensajeError(error, "Error al cargar el refugio.")
+                );
             } finally {
                 if (activo) {
                     setCargando(false);
@@ -131,11 +130,9 @@ export function useFormularioRefugio(
 
             return respuesta;
         } catch (error) {
-            if (error instanceof Error) {
-                setError(error.message);
-            } else {
-                setError("No se pudo guardar el refugio.");
-            }
+            setError(
+                obtenerMensajeError(error, "No se pudo guardar el refugio.")
+            );
         } finally {
             setGuardando(false);
         }
