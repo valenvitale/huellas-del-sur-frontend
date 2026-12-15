@@ -368,6 +368,21 @@ Utilizamos Vitest, React Testing Library y ESLint para verificar el comportamien
 
 También se adaptaron las pruebas existentes de `useRefugios` a la nueva firma del servicio y al manejo de errores.
 
+### Pruebas incorporadas durante HDS-47
+
+| Archivo | Cantidad de tests |
+| --- | ---: |
+| `FormularioRefugio.test.tsx` | 14 |
+| **Total** | **14** |
+
+Las pruebas verifican el comportamiento visual y las interacciones del formulario de refugios, incluyendo permisos, estados de carga, errores, modificación de campos, guardado, cancelación y navegación.
+
+Se utiliza `vi.mock()` para simular el hook `useFormularioRefugio`, permitiendo probar el componente de manera aislada sin realizar peticiones HTTP reales.
+
+La autenticación se simula mediante `AuthContext.Provider` y la navegación mediante `MemoryRouter`, utilizando las rutas correspondientes al módulo de refugios.
+
+Esta estrategia complementa las pruebas existentes del hook y permite verificar de manera independiente la presentación y la lógica del formulario, respetando el principio de responsabilidad única (SRP).
+
 ### Estado del testing
 
 | Indicador | Cantidad |
@@ -375,8 +390,9 @@ También se adaptaron las pruebas existentes de `useRefugios` a la nueva firma d
 | Tests del Prototipo V1 | 62 |
 | Tests incorporados durante HDS-43 | 67 |
 | Tests incorporados durante HDS-45 | 83 |
-| Total de tests aprobados | 212 de 212 |
-| Archivos de pruebas | 20 de 20 |
+| Tests incorporados durante HDS-47 | 14 |
+| Total de tests aprobados | 226 de 226 |
+| Archivos de pruebas | 21 de 21 |
 | ESLint | Sin errores |
 | Build | Exitoso |
 

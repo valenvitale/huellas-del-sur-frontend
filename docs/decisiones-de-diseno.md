@@ -309,6 +309,20 @@ La advertencia de Vite relacionada con el tamaño de algunos archivos generados 
 
 La estrategia de testing y el detalle de las pruebas incorporadas se encuentran documentados en [Arquitectura frontend](./arquitectura-frontend.md).
 
+### Pruebas de regresión durante HDS-47
+
+Durante HDS-47 revisamos las pruebas automatizadas existentes del módulo de refugios para comprobar que las refactorizaciones realizadas no introduzcan regresiones en los comportamientos cubiertos.
+
+Priorizamos la reutilización de las pruebas existentes y la incorporación de nuevos casos únicamente cuando aportan una cobertura adicional.
+
+En el frontend incorporamos 14 pruebas del componente `FormularioRefugio`, separando las comprobaciones de presentación e interacción de las pruebas de lógica del hook.
+
+La simulación de dependencias permite verificar el comportamiento de los componentes de manera aislada y facilita la detección de regresiones.
+
+Como criterio de integración, ejecutamos las pruebas automatizadas, el análisis estático y la compilación antes de incorporar los cambios a la rama `dev`.
+
+El detalle de las pruebas y sus resultados se encuentra documentado en [Arquitectura frontend](./arquitectura-frontend.md).
+
 ## 10. Infraestructura y mantenimiento
 
 Evaluaremos la infraestructura definitiva considerando seguridad, rendimiento, disponibilidad, escalabilidad y costos operativos.

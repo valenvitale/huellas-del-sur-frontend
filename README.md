@@ -273,18 +273,22 @@ Las pruebas incluyen:
 - Hooks de paginación y exportación PDF.
 - Servicio de refugios: peticiones HTTP simuladas, filtros, ordenamiento y manejo de errores.
 - Esquemas de Zod y utilidad de mensajes de error.
+- Componente de formulario de refugios: renderizado, permisos, estados de carga, errores, interacción con campos, guardado, cancelación y navegación.
 
 ### Estado actual del testing
 
 Durante HDS-43 incorporamos 67 nuevas pruebas automatizadas como parte de la refactorización del frontend. En HDS-45 incorporamos otras 83 pruebas para los componentes, hooks, servicio, validaciones y utilidades del módulo de refugios.
+
+Durante HDS-47 verificamos las pruebas existentes e incorporamos 14 nuevas pruebas del componente `FormularioRefugio`, reforzando la prevención de regresiones.
 
 | Indicador | Resultado |
 | --- | ---: |
 | Tests del Prototipo V1 | 62 |
 | Tests incorporados durante HDS-43 | 67 |
 | Tests incorporados durante HDS-45 | 83 |
-| Tests aprobados | 212 de 212 |
-| Archivos de pruebas aprobados | 20 de 20 |
+| Tests incorporados durante HDS-47 | 14 |
+| Tests aprobados | 226 de 226 |
+| Archivos de pruebas aprobados | 21 de 21 |
 | ESLint | Sin errores |
 | Build | Exitoso |
 
@@ -515,6 +519,17 @@ Durante HDS-45 continuamos la evolución del módulo de refugios mediante:
 - Adaptación de los formularios de alta y edición de animales al nuevo contrato del servicio de refugios.
 - Incorporación de 83 nuevas pruebas automatizadas y verificación de 212 tests en total.
 - Pruebas funcionales manuales con el backend en ejecución.
+
+Durante HDS-47 reforzamos las pruebas de regresión del módulo de refugios mediante:
+
+- Revisión de las pruebas existentes de componentes, hooks y validaciones.
+- Incorporación de 14 pruebas automatizadas del componente `FormularioRefugio`.
+- Verificación del renderizado de los formularios de creación y edición.
+- Comprobación de permisos según el rol y la pertenencia del usuario.
+- Verificación de estados de carga, errores e interacciones con el formulario.
+- Comprobación de la navegación y del identificador del refugio de destino.
+- Simulación del hook del formulario para probar el componente de manera aislada.
+- Verificación de 226 pruebas automatizadas, lint y compilación.
 
 Estas modificaciones buscan mejorar la mantenibilidad y la testeabilidad del código, conservando las funcionalidades existentes.
 
