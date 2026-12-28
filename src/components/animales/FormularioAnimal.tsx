@@ -1,34 +1,16 @@
-import { useState } from "react";
-import type { SubmitEvent } from "react";
-import type { DatosAnimal } from "../../types/Animal";
+import type { CrearAnimalDTO } from "../../dtos/animal.dto";
+import type { OpcionRefugio } from "../../hooks/useDatosFormularioAnimal";
+import { useFormularioAnimal } from "../../hooks/useFormularioAnimal";
 import "../../styles/FormularioAnimal.css";
 
-interface OpcionRefugio {
-    id: string;
-    nombre: string;
-}
-
 interface FormularioAnimalProps {
-    datosIniciales?: DatosAnimal;
+    datosIniciales?: CrearAnimalDTO;
     refugios: OpcionRefugio[];
     refugioFijo?: string;
-    onSubmit: (datos: DatosAnimal) => Promise<void>;
+    onSubmit: (datos: CrearAnimalDTO) => Promise<void>;
     onCancelar: () => void;
     textoBoton: string;
 }
-
-const datosVacios: DatosAnimal = {
-    nombre: "",
-    especie: "",
-    raza: "",
-    edad: 0,
-    sexo: "macho",
-    tamanio: "mediano",
-    descripcion: "",
-    imagenUrl: "",
-    refugioId: "",
-    estado: "disponible"
-};
 
 function convertirBooleano(valor: string): boolean | undefined {
     if (valor === "") return undefined;
@@ -47,81 +29,8 @@ export default function FormularioAnimal({
     onCancelar,
     textoBoton
 }: FormularioAnimalProps) {
-    const [datos, setDatos] = useState<DatosAnimal>({
-        ...datosVacios,
-        ...datosIniciales,
-        ...(refugioFijo ? { refugioId: refugioFijo } : {})
-    });
-
-    const [edad, setEdad] = useState(
-        datosIniciales ? String(datosIniciales.edad) : ""
-    );
-
-    const [guardando, setGuardando] = useState(false);
-    const [error, setError] = useState("");
-
-    function actualizarCampo<K extends keyof DatosAnimal>(
-        campo: K,
-        valor: DatosAnimal[K]
-    ) {
-        setDatos((anteriores) => ({
-            ...anteriores,
-            [campo]: valor
-        }));
-    }
-
-    async function manejarEnvio(evento: SubmitEvent<HTMLFormElement>) {
-        evento.preventDefault();
-
-        if (guardando) return;
-
-        setError("");
-
-        if (
-            !datos.nombre.trim() ||
-            !datos.especie.trim() ||
-            !datos.descripcion.trim() ||
-            !datos.refugioId
-        ) {
-            setError("Completá todos los campos obligatorios.");
-            return;
-        }
-
-        const edadNumerica = Number(edad);
-
-        if (
-            edad.trim() === "" ||
-            !Number.isFinite(edadNumerica) ||
-            edadNumerica < 0
-        ) {
-            setError("Ingresá una edad válida.");
-            return;
-        }
-
-        try {
-            setGuardando(true);
-
-            await onSubmit({
-                ...datos,
-                edad: edadNumerica,
-                nombre: datos.nombre.trim(),
-                especie: datos.especie.trim(),
-                descripcion: datos.descripcion.trim(),
-                raza: datos.raza?.trim() || undefined,
-                imagenUrl: datos.imagenUrl?.trim() || undefined,
-                estadoSalud: datos.estadoSalud?.trim() || undefined,
-                comportamiento: datos.comportamiento?.trim() || undefined
-            });
-        } catch (error) {
-            setError(
-                error instanceof Error
-                    ? error.message
-                    : "No se pudo guardar el animal."
-            );
-        } finally {
-            setGuardando(false);
-        }
-    }
+    const { datos, edad, setEdad, guardando, error, actualizarCampo, manejarEnvio } =
+        useFormularioAnimal(datosIniciales, refugioFijo, onSubmit);
 
     return (
         <form
@@ -193,7 +102,7 @@ export default function FormularioAnimal({
                             onChange={(e) =>
                                 actualizarCampo(
                                     "sexo",
-                                    e.target.value as DatosAnimal["sexo"]
+                                    e.target.value as CrearAnimalDTO["sexo"]
                                 )
                             }
                             required
@@ -210,7 +119,7 @@ export default function FormularioAnimal({
                             onChange={(e) =>
                                 actualizarCampo(
                                     "tamanio",
-                                    e.target.value as DatosAnimal["tamanio"]
+                                    e.target.value as CrearAnimalDTO["tamanio"]
                                 )
                             }
                             required
@@ -257,7 +166,7 @@ export default function FormularioAnimal({
                             onChange={(e) =>
                                 actualizarCampo(
                                     "estado",
-                                    e.target.value as DatosAnimal["estado"]
+                                    e.target.value as CrearAnimalDTO["estado"]
                                 )
                             }
                             required
