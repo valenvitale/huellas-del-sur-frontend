@@ -1,3 +1,5 @@
+import type { CrearAnimalDTO, FiltrosAnimalDTO } from "../dtos/animal.dto";
+
 export type EstadoAnimal =
     | "disponible"
     | "en_proceso"
@@ -46,16 +48,7 @@ export interface AnimalCatalogo extends Animal {
     } | null;
 }
 
-export interface FiltrosAnimales {
-    refugioId?: string;
-    nombre?: string;
-    especie?: string;
-    tamanio?: TamanioAnimal;
-    estado?: EstadoAnimal;
-    localidad?: string;
-    page?: number;
-    limit?: number;
-}
+export type FiltrosAnimales = FiltrosAnimalDTO;
 
 export interface AnimalesResponse {
     msg: string;
@@ -71,11 +64,7 @@ export interface AnimalesResponse {
     };
 }
 
-// Datos necesarios para crear o editar un animal
-export type DatosAnimal = Omit<
-    Animal,
-    "id" | "fechaCreacion" | "fechaActualizacion"
->;
+export type DatosAnimal = CrearAnimalDTO;
 
 // Respuesta de detalle, creación y edición
 export interface AnimalResponse {
