@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 
+import { generarAnimalesPDF } from "../../utils/animalesPdf";
 import Animales from "../../pages/Animales";
 import { AuthContext } from "../../context/AuthContext";
 import { obtenerAnimales } from "../../services/animalesService";
@@ -16,6 +17,10 @@ import { crearContextoAuth } from "../fixtures/auth";
 
 vi.mock("../../services/animalesService", () => ({
     obtenerAnimales: vi.fn(),
+}));
+
+vi.mock("../../utils/animalesPdf", () => ({
+    generarAnimalesPDF: vi.fn(),
 }));
 
 const obtenerAnimalesMock = vi.mocked(obtenerAnimales);
@@ -57,6 +62,7 @@ function renderizarCatalogo(
 describe("Animales", () => {
     beforeEach(() => {
         obtenerAnimalesMock.mockReset();
+        vi.mocked(generarAnimalesPDF).mockClear();
 
         obtenerAnimalesMock.mockResolvedValue(
             crearRespuesta([luna, simon])
@@ -451,5 +457,56 @@ describe("Animales", () => {
                 name: "Registrar animal",
             })
         ).toBeInTheDocument();
+    });
+
+    const refugio = {
+        id: "2",
+        nombre: "Refugio Demo",
+        email: "refugio@huellas.com",
+        telefono: "2910000000",
+        rol: "refugio",
+        refugioId: "1",
+    } as const;
+
+    it("exporta todas las páginas con los filtros actuales en lotes de 100", async () => {
+        obtenerAnimalesMock
+            .mockResolvedValueOnce(crearRespuesta([luna]))
+            .mockResolvedValueOnce(crearRespuesta([luna], 1, 2, 101))
+            .mockResolvedValueOnce(crearRespuesta([simon], 2, 2, 101));
+
+        renderizarCatalogo("/animales?nombre=Luna&especie=perro", refugio);
+        await screen.findByText("1 animal encontrado");
+        await userEvent.click(screen.getByRole("button", { name: "Exportar PDF" }));
+
+        expect(obtenerAnimalesMock).toHaveBeenCalledTimes(3);
+        expect(obtenerAnimalesMock).toHaveBeenNthCalledWith(2,
+            expect.objectContaining({ nombre: "Luna", especie: "perro", page: 1, limit: 100 })
+        );
+        expect(obtenerAnimalesMock).toHaveBeenNthCalledWith(3,
+            expect.objectContaining({ nombre: "Luna", especie: "perro", page: 2, limit: 100 })
+        );
+        expect(generarAnimalesPDF).toHaveBeenCalledExactlyOnceWith([luna, simon]);
+    });
+
+    it("muestra el error de exportación y permite volver a intentarlo", async () => {
+        obtenerAnimalesMock
+            .mockResolvedValueOnce(crearRespuesta([luna]))
+            .mockResolvedValueOnce(crearRespuesta([luna], 1, 2, 101))
+            .mockRejectedValueOnce(new Error("Falló la descarga"));
+
+        renderizarCatalogo("/animales", refugio);
+        await screen.findByText("1 animal encontrado");
+        await userEvent.click(screen.getByRole("button", { name: "Exportar PDF" }));
+
+        expect(await screen.findByRole("alert")).toHaveTextContent("Falló la descarga");
+        expect(generarAnimalesPDF).not.toHaveBeenCalled();
+        expect(screen.getByRole("button", { name: "Exportar PDF" })).toBeEnabled();
+    });
+
+    it("oculta la exportación a una cuenta de refugio sin refugio asignado", async () => {
+        renderizarCatalogo("/animales", { ...refugio, refugioId: undefined });
+        await screen.findByText("2 animales encontrados");
+
+        expect(screen.queryByRole("button", { name: "Exportar PDF" })).not.toBeInTheDocument();
     });
 });
