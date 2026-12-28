@@ -245,6 +245,9 @@ Para probar el proceso completo de adopción, recomendamos utilizar el mismo nav
 | `npm run lint` | Revisa el código con ESLint. |
 | `npm run test` | Ejecuta las pruebas automatizadas. |
 | `npm run test:watch` | Ejecuta las pruebas al detectar cambios. |
+| `npm audit` | Revisa vulnerabilidades conocidas en las dependencias. |
+| `npm audit --omit=dev` | Revisa vulnerabilidades en las dependencias de producción. |
+| `npm audit fix` | Intenta corregir las vulnerabilidades detectadas. |
 
 ## Pruebas y calidad del código
 
@@ -281,16 +284,20 @@ Durante HDS-43 incorporamos 67 nuevas pruebas automatizadas como parte de la ref
 
 Durante HDS-47 verificamos las pruebas existentes e incorporamos 14 nuevas pruebas del componente `FormularioRefugio`, reforzando la prevención de regresiones.
 
+Durante HDS-108 corregimos vulnerabilidades en dependencias indirectas de desarrollo y volvimos a ejecutar las 226 pruebas existentes. No fue necesario incorporar nuevos tests ni modificar el código fuente del frontend.
+
 | Indicador | Resultado |
 | --- | ---: |
 | Tests del Prototipo V1 | 62 |
 | Tests incorporados durante HDS-43 | 67 |
 | Tests incorporados durante HDS-45 | 83 |
 | Tests incorporados durante HDS-47 | 14 |
+| Tests incorporados durante HDS-108 | 0 |
 | Tests aprobados | 226 de 226 |
 | Archivos de pruebas aprobados | 21 de 21 |
 | ESLint | Sin errores |
 | Build | Exitoso |
+| Vulnerabilidades detectadas mediante npm audit al finalizar HDS-108 | 0 |
 
 La compilación mantiene una advertencia no bloqueante de Vite relacionada con el tamaño de algunos archivos generados, que será considerada en futuras optimizaciones.
 
@@ -332,6 +339,49 @@ Durante la validación del prototipo realizamos pruebas sobre:
 Durante HDS-45 también se comprobó manualmente el módulo de refugios con el backend en ejecución, incluyendo listados, filtros, formularios, permisos, exportación PDF y compatibilidad con los formularios de animales.
 
 Los errores detectados durante las pruebas se registran y corrigen mediante tareas de Jira y ramas individuales en GitHub.
+
+### Auditoría de dependencias y seguridad — HDS-108
+
+Realizamos una auditoría de las dependencias mediante los siguientes comandos:
+
+```bash
+npm audit
+npm audit --omit=dev
+```
+
+La auditoría inicial detectó una vulnerabilidad crítica en `cross-spawn` y una de severidad baja en `minimatch`. Ambas correspondían a dependencias indirectas de las herramientas de desarrollo. La auditoría inicial de dependencias de producción no detectó vulnerabilidades.
+
+Aplicamos las correcciones mediante `npm audit fix`, sin utilizar `--force`.
+
+| Dependencia | Versión inicial | Versión actualizada | Severidad inicial |
+| --- | --- | --- | --- |
+| cross-spawn | 7.0.6 | 7.1.2 | Crítica |
+| minimatch | 11.0.9 | 11.0.13 | Baja |
+
+Las actualizaciones quedaron registradas en `package-lock.json`, sin modificar `package.json` ni el código fuente.
+
+| Verificación del 15/12/2026 | Resultado |
+| --- | --- |
+| Vulnerabilidades iniciales | 2 |
+| Vulnerabilidades después de las correcciones | 0 |
+| Tests automatizados | 226 de 226 aprobados |
+| Archivos de pruebas | 21 de 21 aprobados |
+| ESLint | Sin errores |
+| Build | Exitoso |
+
+El resultado de npm audit corresponde al momento de la auditoría y no garantiza la ausencia de vulnerabilidades desconocidas o futuras.
+
+También revisamos las llamadas a métodos de consola mediante:
+
+```bash
+git grep -n -E 'console\.(log|error|warn|info|debug|trace|dir)' -- src
+```
+
+La búsqueda no encontró coincidencias en los archivos rastreados de `src/`. No fue necesario modificar el código fuente por esta revisión.
+
+Revisamos el estado de las herramientas de seguridad de GitHub. Dependabot Alerts se encuentra deshabilitado y CodeQL no está configurado. No se realizaron análisis mediante estas herramientas; su habilitación requiere revisar la disponibilidad y los permisos junto con la propietaria del repositorio.
+
+Las evidencias consolidadas de ambos repositorios se documentan en `docs/seguridad-http.md` del [repositorio backend](https://github.com/valenvitale/huellas-del-sur-backend).
 
 ## Estructura del proyecto
 
@@ -375,6 +425,7 @@ huellas-del-sur-frontend/
 ├── .env.example
 ├── .gitignore
 ├── eslint.config.js
+├── package-lock.json
 ├── package.json
 ├── vite.config.ts
 └── README.md
@@ -436,7 +487,7 @@ Trabajamos con las siguientes ramas:
 
 Mediante los commits y Pull Requests podemos llevar un registro de los cambios realizados por cada integrante.
 
-Antes de integrar los cambios, verificamos el funcionamiento de las funcionalidades modificadas, ejecutamos las pruebas automatizadas y comprobamos el lint y la compilación del proyecto.
+Antes de integrar los cambios, verificamos el funcionamiento de las funcionalidades modificadas, ejecutamos las pruebas automatizadas y comprobamos el lint y la compilación del proyecto. También revisamos las dependencias mediante npm audit.
 
 ## Despliegue
 
@@ -459,6 +510,8 @@ El backend utiliza el plan gratuito de Render, por lo que puede entrar en reposo
 - [Repositorio backend](https://github.com/valenvitale/huellas-del-sur-backend)
 - [Tablero de Jira](https://huellasdelsur.atlassian.net/jira/software/projects/HDS/boards/1?filter=&groupBy=none)
 
+Las mejoras de seguridad HTTP de HDS-108 se implementaron en el backend. La compatibilidad efectiva del frontend con las nuevas protecciones en producción deberá comprobarse después del despliegue, previa validación de la configuración del proxy inverso en Render.
+
 ## Limitaciones del prototipo
 
 La versión actual es un prototipo que permite recorrer y probar las principales funcionalidades del proyecto.
@@ -478,6 +531,9 @@ Por el momento:
 - No enviamos correos electrónicos reales.
 - Los datos del backend pueden perderse cuando se reinicia el servidor.
 - Las pruebas automatizadas actuales no cubren la totalidad de las funcionalidades del sistema.
+- Dependabot Alerts no se encuentra habilitado y CodeQL no está configurado.
+- La auditoría de dependencias no reemplaza otras verificaciones de seguridad.
+- La compatibilidad con las nuevas protecciones HTTP del backend en producción permanece pendiente de validación.
 
 Esta versión fue desarrollada con fines académicos y no debe utilizarse con datos personales reales.
 
@@ -490,7 +546,7 @@ Esta versión fue desarrollada con fines académicos y no debe utilizarse con da
 | [Alcance final](docs/alcance-final.md) | Funcionalidades previstas para la versión final. |
 | [Arquitectura frontend](docs/arquitectura-frontend.md) | Estructura, responsabilidades, flujos de datos, principios de diseño y convenciones de desarrollo del frontend. |
 
-El diagrama entidad-relación y los contratos de la API se encuentran en el repositorio backend.
+El diagrama entidad-relación, los contratos de la API y el documento de seguridad HTTP y auditoría de dependencias (`docs/seguridad-http.md`) se encuentran en el [repositorio backend](https://github.com/valenvitale/huellas-del-sur-backend).
 
 ## Evolución del proyecto
 
@@ -532,6 +588,26 @@ Durante HDS-47 reforzamos las pruebas de regresión del módulo de refugios medi
 - Verificación de 226 pruebas automatizadas, lint y compilación.
 
 Estas modificaciones buscan mejorar la mantenibilidad y la testeabilidad del código, conservando las funcionalidades existentes.
+
+### Seguridad y auditoría de dependencias — HDS-108
+
+Durante HDS-108 reforzamos la seguridad del proyecto mediante la revisión y corrección de dependencias del frontend y la incorporación de protecciones HTTP en el backend.
+
+En el frontend realizamos las siguientes actividades:
+
+- Auditoría de dependencias de desarrollo y producción mediante npm audit.
+- Corrección de una vulnerabilidad crítica y una de severidad baja mediante `npm audit fix`, sin utilizar `--force`.
+- Actualización de `cross-spawn` de 7.0.6 a 7.1.2 y de `minimatch` de 11.0.9 a 11.0.13.
+- Revisión de llamadas a métodos de consola en el código fuente.
+- Revisión del estado de Dependabot Alerts y CodeQL.
+- Verificación de las 226 pruebas existentes, ESLint y compilación.
+- Documentación de los resultados y limitaciones de seguridad.
+
+La auditoría posterior a las correcciones finalizó con cero vulnerabilidades detectadas. No se realizaron modificaciones en el código fuente del frontend ni se incorporaron nuevas pruebas.
+
+La validación de las protecciones HTTP del backend en producción y la evaluación de la habilitación de Dependabot y CodeQL permanecen pendientes.
+
+### Mejoras previstas
 
 Para la versión final tenemos previsto:
 
