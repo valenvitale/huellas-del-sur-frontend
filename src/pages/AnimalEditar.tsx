@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
     Link,
     Navigate,
@@ -6,28 +5,20 @@ import {
     useParams
 } from "react-router-dom";
 import FormularioAnimal from "../components/animales/FormularioAnimal";
-import {
-    obtenerAnimalPorId,
-    actualizarAnimal
-} from "../services/animalesService";
-import { obtenerRefugios } from "../services/refugiosService";
+import { actualizarAnimal } from "../services/animalesService";
+import { useDatosFormularioAnimal } from "../hooks/useDatosFormularioAnimal";
 import { useAuth } from "../hooks/useAuth";
-import type { AnimalCatalogo, DatosAnimal } from "../types/Animal";
-
-interface OpcionRefugio {
-    id: string;
-    nombre: string;
-}
+import type { ActualizarAnimalDTO } from "../dtos/animal.dto";
 
 export default function AnimalEditar() {
     const { id } = useParams<{ id: string }>();
+
+    return <AnimalEditarContenido key={id} id={id} />;
+}
+
+function AnimalEditarContenido({ id }: { id: string | undefined }) {
     const { usuario } = useAuth();
     const navigate = useNavigate();
-
-    const [animal, setAnimal] = useState<AnimalCatalogo | null>(null);
-    const [refugios, setRefugios] = useState<OpcionRefugio[]>([]);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
 
     const esAdministrador = usuario?.rol === "administrador";
     const esRefugio = usuario?.rol === "refugio";
@@ -40,74 +31,13 @@ export default function AnimalEditar() {
         esAdministrador ||
         (esRefugio && Boolean(refugioFijo));
 
-    useEffect(() => {
-        if (!puedeGestionar) return;
-
-        let activo = true;
-
-        async function cargarDatos() {
-            try {
-                if (!id) {
-                    throw new Error("Identificador de animal inválido.");
-                }
-
-                const respuestaAnimal = await obtenerAnimalPorId(id);
-                const animalEncontrado = respuestaAnimal.data.animal;
-
-                if (
-                    !esAdministrador &&
-                    animalEncontrado.refugioId !== refugioFijo
-                ) {
-                    throw new Error(
-                        "No tenés permisos para editar este animal."
-                    );
-                }
-
-                const respuestaRefugios = await obtenerRefugios({
-                    page: 1,
-                    limit: 100
-                });
-
-                const opciones = respuestaRefugios.data.refugios
-                    .filter(
-                        (refugio) =>
-                            (
-                                refugio.estado === "activo" ||
-                                refugio.id === animalEncontrado.refugioId
-                            ) &&
-                            (!refugioFijo || refugio.id === refugioFijo)
-                    )
-                    .map((refugio) => ({
-                        id: refugio.id,
-                        nombre: refugio.nombre
-                    }));
-
-                if (activo) {
-                    setAnimal(animalEncontrado);
-                    setRefugios(opciones);
-                    setError("");
-                }
-            } catch (error) {
-                if (activo) {
-                    setError(
-                        error instanceof Error
-                            ? error.message
-                            : "No se pudo cargar el animal."
-                    );
-                }
-            } finally {
-                if (activo) {
-                    setCargando(false);
-                }
-            }
-        }
-
-        cargarDatos();
-
-        return () => {
-            activo = false;
-        };
-    }, [id, puedeGestionar, esAdministrador, refugioFijo]);
+    const { animal, refugios, cargando, error } = useDatosFormularioAnimal({
+        modo: "edicion",
+        habilitado: puedeGestionar,
+        id,
+        refugioFijo,
+        esAdministrador
+    });
 
     const puedeEditar =
         esAdministrador ||
@@ -117,7 +47,7 @@ export default function AnimalEditar() {
             animal?.refugioId === refugioFijo
         );
 
-    async function manejarEdicion(datos: DatosAnimal) {
+    async function manejarEdicion(datos: ActualizarAnimalDTO) {
         if (!id || !puedeEditar) {
             throw new Error(
                 "No tenés permisos para editar este animal."

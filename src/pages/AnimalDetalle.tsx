@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
-import { obtenerAnimalPorId, eliminarAnimal } from "../services/animalesService";
+import { useAnimalDetalle } from "../hooks/useAnimalDetalle";
 import ConfirmarEliminacion from "../components/animales/ConfirmarEliminacion";
-import type { AnimalCatalogo } from "../types/Animal";
 import "../styles/AnimalDetalle.css";
 import { useAuth } from "../hooks/useAuth";
 import { existeSolicitudActiva } from "../services/solicitudesService";
@@ -34,6 +33,10 @@ function mostrarBooleano(valor?: boolean): string {
 export default function AnimalDetalle() {
     const { id } = useParams<{ id: string }>();
 
+    return <AnimalDetalleContenido key={id} id={id} />;
+}
+
+function AnimalDetalleContenido({ id }: { id: string | undefined }) {
     const location = useLocation();
 
     const navigate = useNavigate();
@@ -42,9 +45,7 @@ export default function AnimalDetalle() {
 
     const mensaje = location.state?.mensaje as string | undefined;
 
-    const [animal, setAnimal] = useState<AnimalCatalogo | null>(null);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
+    const { animal, cargando, error, borrarAnimal } = useAnimalDetalle(id);
     const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false);
 
     const puedeEditar =
@@ -67,43 +68,6 @@ export default function AnimalDetalle() {
         animal?.estado === "disponible" &&
         !tieneSolicitudActiva;    
 
-    useEffect(() => {
-        let activo = true;
-
-        async function cargarAnimal() {
-            try {
-                if (!id) {
-                    throw new Error("Identificador de animal inválido");
-                }
-
-                const respuesta = await obtenerAnimalPorId(id);
-
-                if (activo) {
-                    setAnimal(respuesta.data.animal);
-                    setError("");
-                }
-            } catch (error) {
-                if (activo) {
-                    setError(
-                        error instanceof Error
-                            ? error.message
-                            : "No se pudo obtener el animal"
-                    );
-                }
-            } finally {
-                if (activo) {
-                    setCargando(false);
-                }
-            }
-        }
-
-        cargarAnimal();
-
-        return () => {
-            activo = false;
-        };
-    }, [id]);
-
     async function manejarEliminacion() {
         if (!animal || !puedeEditar) {
             throw new Error(
@@ -111,7 +75,7 @@ export default function AnimalDetalle() {
             );
         }
 
-        await eliminarAnimal(animal.id);
+        await borrarAnimal(animal.id);
 
         navigate("/animales", {
             replace: true,

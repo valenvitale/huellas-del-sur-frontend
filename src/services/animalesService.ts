@@ -1,15 +1,52 @@
 import type {
     AnimalesResponse,
-    FiltrosAnimales,
-    DatosAnimal,
     AnimalResponse,
     EliminarAnimalResponse
 } from "../types/Animal";
 
+import type {
+    ActualizarAnimalDTO,
+    CrearAnimalDTO,
+    FiltrosAnimalDTO
+} from "../dtos/animal.dto";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
+function proyectarDatosAnimal(animal: CrearAnimalDTO): CrearAnimalDTO {
+    return {
+        nombre: animal.nombre,
+        especie: animal.especie,
+        refugioId: animal.refugioId,
+        descripcion: animal.descripcion,
+        edad: animal.edad,
+        sexo: animal.sexo,
+        tamanio: animal.tamanio,
+        estado: animal.estado,
+        raza: animal.raza,
+        imagenUrl: animal.imagenUrl,
+        vacunado: animal.vacunado,
+        castrado: animal.castrado,
+        desparasitado: animal.desparasitado,
+        estadoSalud: animal.estadoSalud,
+        comportamiento: animal.comportamiento,
+        compatibleConNinos: animal.compatibleConNinos,
+        compatibleConPerros: animal.compatibleConPerros,
+        compatibleConGatos: animal.compatibleConGatos
+    };
+}
+
+async function procesarRespuesta<T>(respuesta: Response, mensajeError: string): Promise<T> {
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        throw new Error(datos.msg || mensajeError);
+    }
+
+    return datos;
+}
+
 export async function obtenerAnimales(
-    filtros: FiltrosAnimales = {}
+    filtros: FiltrosAnimalDTO = {}
 ): Promise<AnimalesResponse> {
     const url = new URL(`${API_URL}/animales`);
 
@@ -64,31 +101,23 @@ export async function obtenerAnimales(
 
 // Crear un nuevo animal
 export async function crearAnimal(
-    animal: DatosAnimal
+    animal: CrearAnimalDTO
 ): Promise<AnimalResponse> {
     const respuesta = await fetch(`${API_URL}/animales`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(animal)
+        body: JSON.stringify(proyectarDatosAnimal(animal))
     });
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al crear el animal"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta(respuesta, "Error al crear el animal");
 }
 
 // Actualizar un animal existente
 export async function actualizarAnimal(
     id: string,
-    animal: DatosAnimal
+    animal: ActualizarAnimalDTO
 ): Promise<AnimalResponse> {
     const respuesta = await fetch(
         `${API_URL}/animales/${id}`,
@@ -97,19 +126,11 @@ export async function actualizarAnimal(
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(animal)
+            body: JSON.stringify(proyectarDatosAnimal(animal))
         }
     );
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al actualizar el animal"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta(respuesta, "Error al actualizar el animal");
 }
 
 // Eliminar un animal existente
@@ -123,15 +144,7 @@ export async function eliminarAnimal(
         }
     );
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al eliminar el animal"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta(respuesta, "Error al eliminar el animal");
 }
 
 // Obtener el detalle de un animal
@@ -142,13 +155,5 @@ export async function obtenerAnimalPorId(
         `${API_URL}/animales/${id}`
     );
 
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok) {
-        throw new Error(
-            datos.msg || "Error al obtener el animal"
-        );
-    }
-
-    return datos;
+    return procesarRespuesta(respuesta, "Error al obtener el animal");
 }

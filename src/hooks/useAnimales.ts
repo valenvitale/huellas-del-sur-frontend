@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { obtenerAnimales } from "../services/animalesService";
-import type { AnimalCatalogo, FiltrosAnimales } from "../types/Animal";
+import type { AnimalCatalogo } from "../types/Animal";
+import type { FiltrosAnimalDTO } from "../dtos/animal.dto";
 
 const LIMITE = 6;
 
-const filtrosIniciales: FiltrosAnimales = {
+const filtrosIniciales: FiltrosAnimalDTO = {
     nombre: "",
     especie: "",
     localidad: "",
@@ -13,9 +14,9 @@ const filtrosIniciales: FiltrosAnimales = {
     limit: LIMITE
 };
 
-export function useAnimales(nombreInicial = "", especieInicial = ""){
+export function useAnimales(nombreInicial = "", especieInicial = "") {
     const [animales, setAnimales] = useState<AnimalCatalogo[]>([]);
-    const [filtros, setFiltros] = useState<FiltrosAnimales>(() => ({
+    const [filtros, setFiltros] = useState<FiltrosAnimalDTO>(() => ({
         ...filtrosIniciales,
         nombre: nombreInicial,
         especie: especieInicial
@@ -54,9 +55,9 @@ export function useAnimales(nombreInicial = "", especieInicial = ""){
         };
     }, [filtros]);
 
-    function actualizarFiltro<K extends keyof FiltrosAnimales>(
+    function actualizarFiltro<K extends keyof FiltrosAnimalDTO>(
         campo: K,
-        valor: FiltrosAnimales[K]
+        valor: FiltrosAnimalDTO[K]
     ) {
         setCargando(true);
         setError("");
@@ -92,7 +93,7 @@ export function useAnimales(nombreInicial = "", especieInicial = ""){
         setFiltros((anteriores) => ({ ...anteriores }));
     }
 
-    return{
+    return {
         animales,
         filtros,
         total,
